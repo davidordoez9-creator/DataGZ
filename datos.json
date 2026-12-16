@@ -146,7 +146,7 @@
       "courseSnapshots": [
         {
           "id": "c1",
-          "name": "1.1",
+          "name": "A1.1",
           "price": 1250
         }
       ],
@@ -155,7 +155,10 @@
       "status": "Por iniciar",
       "discount": 0,
       "total": 1250,
-      "note": ""
+      "note": "",
+      "matriculaStatus": "no",
+      "matriculaAmount": 0,
+      "matriculaPaidDate": ""
     },
     {
       "id": "e_mxqg7guz_4arr",
