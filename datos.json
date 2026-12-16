@@ -72,7 +72,8 @@
         "Normal"
       ],
       "endDate": "",
-      "status": "Por iniciar"
+      "status": "Por iniciar",
+      "code": "GZ-39EZ"
     }
   ],
   "users": [
@@ -97,5 +98,6 @@
       "role": "lectura",
       "authorized": true
     }
-  ]
+  ],
+  "groups": []
 }
