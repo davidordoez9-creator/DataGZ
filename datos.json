@@ -47,7 +47,43 @@
       "price": 1250
     }
   ],
-  "enrollments": [],
+  "enrollments": [
+    {
+      "id": "e_mxqg7guz_4arr",
+      "code": "GZ-E2EV",
+      "receiptNo": "0001",
+      "studentName": "Yosseline Esquivel",
+      "ci": "5689234",
+      "phone": "33626610",
+      "schedules": [
+        "Tarde"
+      ],
+      "schedule": "Tarde",
+      "modalities": [
+        "Normal"
+      ],
+      "payments": [
+        "Transferencia",
+        "QR"
+      ],
+      "courseIds": [
+        "c1"
+      ],
+      "courseSnapshots": [
+        {
+          "id": "c1",
+          "name": "1.1",
+          "price": 1250
+        }
+      ],
+      "date": "2026-12-23",
+      "endDate": "",
+      "status": "Por iniciar",
+      "discount": 0,
+      "total": 1250,
+      "note": "Viene con libro"
+    }
+  ],
   "users": [
     {
       "id": "u_sec",
@@ -57,17 +93,17 @@
       "authorized": true
     },
     {
-      "id": "u_tec",
-      "name": "técnico",
-      "pin": "0505",
-      "role": "superusuario",
-      "authorized": true
-    },
-    {
       "id": "u_dir",
       "name": "dirección",
       "pin": "6667",
       "role": "lectura",
+      "authorized": true
+    },
+    {
+      "id": "u_mnt",
+      "name": "mantenimiento",
+      "pin": "0506",
+      "role": "superusuario",
       "authorized": true
     }
   ],
