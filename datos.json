@@ -140,9 +140,9 @@
       "payments": [
         "QR"
       ],
-      "matriculaStatus": "no",
-      "matriculaAmount": 0,
-      "matriculaPaidDate": "",
+      "matriculaStatus": "si",
+      "matriculaAmount": 600,
+      "matriculaPaidDate": "2026-12-16",
       "courseIds": [
         "c2"
       ],
@@ -155,9 +155,9 @@
       ],
       "date": "2026-12-16",
       "endDate": "",
-      "status": "En curso",
+      "status": "Por iniciar",
       "discount": 0,
-      "total": 1250,
+      "total": 1850,
       "note": ""
     },
     {
@@ -368,7 +368,17 @@
         "e_mxqhjikv_jt9o"
       ],
       "code": "GRP-9S3C",
-      "history": []
+      "history": [
+        {
+          "enrollmentId": "e_mxqhjikv_jt9o",
+          "code": "GZ-LHCK",
+          "studentName": "Cecilia Castaño",
+          "ci": "74698749",
+          "level": "A1.2",
+          "date": "2026-12-16",
+          "status": "Por iniciar"
+        }
+      ]
     }
   ],
   "studentPayments": []
