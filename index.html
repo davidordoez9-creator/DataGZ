@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inscripciones · Cursos de Alemán</title>
   <style>
-    /* Paleta inspirada en Goethe-Institut: Verde (#A0C814 / #8CD024), Negro carbón (#141414), Blanco (#FFFFFF) */
+    /* Paleta inspirada en Goethe-Institut: Verde (#A0C814), Negro carbón (#141414), Blanco (#FFFFFF) */
     :root {
       --bg: #f4f5f6;
       --surface: #ffffff;
@@ -20,6 +20,8 @@
       --dark-hover: #2c2c2c;
       --danger: #b91c1c;
       --danger-soft: #fef2f2;
+      --warn-soft: #fef9c3;
+      --warn-text: #854d0e;
       --radius: 10px;
     }
 
@@ -35,7 +37,7 @@
     }
 
     .app {
-      max-width: 880px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 18px 16px 40px;
     }
@@ -65,6 +67,46 @@
       font-size: 12px;
       color: var(--muted);
       margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .header-right { align-items: flex-start; width: 100%; }
+    }
+
+    .session-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .session-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+    }
+    .session-pill.ok {
+      background: var(--goethe-soft);
+      border-color: var(--goethe-border);
+      color: var(--dark);
+    }
+    .session-pill.denied {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
     }
 
     .tabs {
@@ -136,7 +178,7 @@
 
     .grid-3 {
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 12px;
     }
 
@@ -191,25 +233,26 @@
       transition: all 0.15s ease;
     }
 
-    .btn:hover { background: #f0f2f3; }
+    .btn:hover:not(:disabled) { background: #f0f2f3; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary {
       background: var(--goethe);
       color: var(--dark);
       border-color: var(--goethe);
     }
-    .btn-primary:hover { background: #92b810; border-color: #92b810; }
+    .btn-primary:hover:not(:disabled) { background: #92b810; border-color: #92b810; }
     .btn-dark {
       background: var(--dark);
       color: #fff;
       border-color: var(--dark);
     }
-    .btn-dark:hover { background: var(--dark-hover); }
+    .btn-dark:hover:not(:disabled) { background: var(--dark-hover); }
     .btn-danger {
       color: var(--danger);
       border-color: #fecaca;
       background: var(--danger-soft);
     }
-    .btn-danger:hover { background: #fee2e2; }
+    .btn-danger:hover:not(:disabled) { background: #fee2e2; }
     .btn-sm { padding: 5px 10px; font-size: 12px; }
 
     /* Selector pills (Horario y Modalidad) */
@@ -285,6 +328,22 @@
       font-size: 13px;
     }
 
+    .access-banner {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
     .summary-box {
       background: #fafafa;
       border: 1px solid var(--border);
@@ -318,6 +377,24 @@
       font-size: 16px;
       font-weight: 700;
     }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-card {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .kpi-value { font-size: 17px; font-weight: 700; margin-top: 2px; }
 
     table {
       width: 100%;
@@ -356,6 +433,18 @@
       border-color: var(--border);
       color: var(--text);
       font-weight: 500;
+    }
+
+    .badge-warn {
+      background: var(--warn-soft);
+      border-color: #fde047;
+      color: var(--warn-text);
+    }
+
+    .badge-danger {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
     }
 
     .row-actions {
@@ -443,12 +532,6 @@
       background: #f9fafb;
     }
 
-    .steps-list {
-      padding-left: 18px;
-      margin: 8px 0;
-    }
-    .steps-list li { margin-bottom: 6px; }
-
     @media print {
       body * { visibility: hidden; }
       #receipt-modal, #receipt-modal * { visibility: visible; }
@@ -475,13 +558,24 @@
         <h1 class="app-title" id="header-app-name">Inscripciones · Alemán</h1>
         <div class="app-subtitle" id="header-stats">0 inscripciones registradas</div>
       </div>
-      <nav class="tabs">
-        <button class="tab-btn active" data-tab="inscribir">Inscribir</button>
-        <button class="tab-btn" data-tab="estudiantes">Estudiantes</button>
-        <button class="tab-btn" data-tab="cursos">Precios y Cursos</button>
-        <button class="tab-btn" data-tab="datos">Datos y GitHub</button>
-      </nav>
+      <div class="header-right">
+        <div class="session-bar">
+          <span class="session-pill" id="session-badge">Modo libre</span>
+          <button type="button" class="btn btn-sm" id="btn-open-auth">Cambiar usuario</button>
+        </div>
+        <nav class="tabs">
+          <button class="tab-btn active" data-tab="inscribir">Inscribir</button>
+          <button class="tab-btn" data-tab="estudiantes">Estudiantes</button>
+          <button class="tab-btn" data-tab="cursos">Precios y Cursos</button>
+          <button class="tab-btn" data-tab="datos">Usuarios, Datos y GitHub</button>
+        </nav>
+      </div>
     </header>
+
+    <div id="access-denied-banner" class="access-banner no-print" style="display:none;">
+      <span id="access-denied-text">Modo solo lectura: inicia sesión con un usuario autorizado para agregar, editar o eliminar datos.</span>
+      <button type="button" class="btn btn-sm btn-dark" id="btn-banner-login">Iniciar sesión</button>
+    </div>
 
     <!-- TAB 1: INSCRIBIR -->
     <section id="tab-inscribir" class="panel active">
@@ -492,7 +586,7 @@
         </h2>
 
         <div class="step-label">1. Datos del estudiante</div>
-        <div class="grid-3">
+        <div class="grid-2">
           <div>
             <label for="student-name">Nombre completo</label>
             <input type="text" id="student-name" list="students-datalist" placeholder="Ej: Andrés Torrico" autocomplete="off">
@@ -502,9 +596,24 @@
             <label for="student-ci">Número de carnet (CI)</label>
             <input type="text" id="student-ci" placeholder="Ej: 7845123 SC" autocomplete="off">
           </div>
+        </div>
+
+        <div class="grid-3 mt-12">
           <div>
             <label for="enroll-date">Fecha de inicio</label>
             <input type="date" id="enroll-date">
+          </div>
+          <div>
+            <label for="enroll-end-date">Fecha de finalización (opcional)</label>
+            <input type="date" id="enroll-end-date">
+          </div>
+          <div>
+            <label for="enroll-status">Estado del curso</label>
+            <select id="enroll-status">
+              <option value="Por iniciar">Por iniciar</option>
+              <option value="En curso" selected>En curso</option>
+              <option value="Finalizado">Finalizado</option>
+            </select>
           </div>
         </div>
 
@@ -558,10 +667,20 @@
 
     <!-- TAB 2: ESTUDIANTES -->
     <section id="tab-estudiantes" class="panel">
+      <div class="kpi-row" id="management-summary"></div>
+
       <div class="card">
         <div class="card-title">
           <span>Historial de inscripciones</span>
-          <input type="text" id="search-students" placeholder="Buscar por nombre, carnet o curso..." style="max-width: 260px;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <select id="filter-status" style="width:150px;">
+              <option value="">Todos los estados</option>
+              <option value="Por iniciar">Por iniciar</option>
+              <option value="En curso">En curso</option>
+              <option value="Finalizado">Finalizado</option>
+            </select>
+            <input type="text" id="search-students" placeholder="Buscar nombre, carnet o curso..." style="width:220px;">
+          </div>
         </div>
         <div style="overflow-x: auto;">
           <table>
@@ -570,7 +689,7 @@
                 <th>Estudiante / Carnet</th>
                 <th>Horario y Modalidad</th>
                 <th>Cursos</th>
-                <th>Inicio</th>
+                <th>Inicio / Fin / Estado</th>
                 <th>Total</th>
                 <th>Acciones</th>
               </tr>
@@ -626,7 +745,7 @@
         <h2 class="card-title">Configuración general y recibo</h2>
         <div class="grid-2">
           <div>
-            <label for="setting-months-per-level">Meses promedio por nivel (para sugerir avance)</label>
+            <label for="setting-months-per-level">Meses promedio por nivel (sugerencia y fecha fin)</label>
             <input type="number" id="setting-months-per-level" min="0.5" max="12" step="0.5">
             <div class="muted mt-8">Ej: con 1.5 meses/nivel, si pasaron 3 meses desde el 1.1, sugerirá 1.3.</div>
           </div>
@@ -651,11 +770,50 @@
       </div>
     </section>
 
-    <!-- TAB 4: DATOS Y GITHUB -->
+    <!-- TAB 4: USUARIOS, DATOS Y GITHUB -->
     <section id="tab-datos" class="panel">
       <div class="card">
+        <div class="card-title">
+          <span>Control de usuarios y acceso (máximo 3)</span>
+          <span class="muted" id="users-count-label">0 / 3 usuarios</span>
+        </div>
+        <p class="muted" style="margin-top:0;">Crea hasta 3 usuarios y autoriza o deniega directamente quién puede agregar, editar o eliminar datos en esta sesión.</p>
+
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Usuario</th>
+                <th>Acceso</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="grid-3 mt-12" style="align-items: end;">
+          <div>
+            <label for="new-user-name">Nombre de usuario</label>
+            <input type="text" id="new-user-name" placeholder="Ej: Secretaría">
+          </div>
+          <div>
+            <label for="new-user-pin">PIN / Clave</label>
+            <input type="password" id="new-user-pin" placeholder="Ej: 1234">
+          </div>
+          <div style="display:flex; gap:8px; align-items:end;">
+            <select id="new-user-auth">
+              <option value="true">Autorizado</option>
+              <option value="false">Denegado</option>
+            </select>
+            <button class="btn btn-primary" id="btn-add-user" type="button">Crear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
         <h2 class="card-title">Respaldo local (formato texto JSON)</h2>
-        <p class="muted" style="margin-top:0;">Tus inscripciones y precios se guardan automáticamente en este navegador. También puedes exportar o importar archivos JSON.</p>
+        <p class="muted" style="margin-top:0;">Tus inscripciones, usuarios y precios se guardan automáticamente en este navegador. También puedes exportar o importar archivos JSON.</p>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button class="btn btn-primary" id="btn-export-json" type="button">Descargar respaldo (.json)</button>
           <label class="btn" style="margin:0; cursor:pointer;">
@@ -710,8 +868,18 @@
             <input type="text" id="receipt-number">
           </div>
           <div>
+            <label>Estado del curso</label>
+            <input type="text" id="receipt-status">
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
             <label>Fecha de inicio</label>
             <input type="text" id="receipt-date">
+          </div>
+          <div>
+            <label>Fecha de finalización</label>
+            <input type="text" id="receipt-end-date" placeholder="—">
           </div>
         </div>
         <div class="grid-2" style="margin-bottom:10px;">
@@ -759,6 +927,30 @@
     </div>
   </div>
 
+  <!-- MODAL INICIO DE SESIÓN -->
+  <div id="auth-modal" class="modal-backdrop">
+    <div class="modal" style="max-width:400px;">
+      <h3 style="margin:0 0 10px 0; font-size:16px;">Acceso de usuario</h3>
+      <div id="auth-modal-body">
+        <div class="mt-8">
+          <label for="auth-user-select">Selecciona tu usuario</label>
+          <select id="auth-user-select"></select>
+        </div>
+        <div class="mt-12">
+          <label for="auth-pin-input">PIN / Clave</label>
+          <input type="password" id="auth-pin-input" placeholder="Ingresa tu clave">
+        </div>
+      </div>
+      <div class="flex-between mt-12">
+        <button type="button" class="btn btn-sm" id="btn-auth-logout">Cerrar sesión</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn" id="btn-auth-cancel">Cancelar</button>
+          <button type="button" class="btn btn-primary" id="btn-auth-login">Entrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL CONFIRMACIÓN -->
   <div id="confirm-modal" class="modal-backdrop">
     <div class="modal" style="max-width:380px;">
@@ -777,6 +969,8 @@
     (function () {
       const STORAGE_KEY = 'aleman_inscripciones_v1';
       const GH_CONFIG_KEY = 'aleman_gh_config_v1';
+      const SESSION_USER_KEY = 'aleman_session_user_v1';
+      const MAX_USERS = 3;
 
       function todayISO() {
         const d = new Date();
@@ -800,7 +994,8 @@
           { id: 'c5', name: '2.1', price: 1250 },
           { id: 'c6', name: '2.2', price: 1250 }
         ],
-        enrollments: []
+        enrollments: [],
+        users: []
       };
 
       function loadState() {
@@ -811,8 +1006,8 @@
           if (!parsed.courses || !parsed.enrollments || !parsed.settings) {
             return JSON.parse(JSON.stringify(defaultState));
           }
-          // Limpiar registros antiguos sin nombre si existieran
           parsed.enrollments = parsed.enrollments.filter(e => e && e.studentName && e.studentName.trim() !== '');
+          if (!Array.isArray(parsed.users)) parsed.users = [];
           return parsed;
         } catch (e) {
           return JSON.parse(JSON.stringify(defaultState));
@@ -843,7 +1038,23 @@
         } catch (e) {}
       }
 
+      function loadSessionUserId() {
+        try {
+          return localStorage.getItem(SESSION_USER_KEY) || '';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function saveSessionUserId(id) {
+        try {
+          if (id) localStorage.setItem(SESSION_USER_KEY, id);
+          else localStorage.removeItem(SESSION_USER_KEY);
+        } catch (e) {}
+      }
+
       let state = loadState();
+      let currentUserId = loadSessionUserId();
       let selectedCourseIds = [];
       let selectedSchedule = 'Día';
       let selectedModalities = ['Normal'];
@@ -875,6 +1086,56 @@
         return state.settings.currency + ' ' + num.toFixed(0);
       }
 
+      // Access Control Helpers
+      function getCurrentUser() {
+        if (!state.users.length) return null;
+        return state.users.find(u => u.id === currentUserId) || null;
+      }
+
+      function isAuthorizedToEdit() {
+        if (!state.users.length) return true; // Sin usuarios creados: acceso libre inicial
+        const u = getCurrentUser();
+        return Boolean(u && u.authorized);
+      }
+
+      function requireWriteAccess() {
+        if (isAuthorizedToEdit()) return true;
+        showToast('Acceso denegado: inicia sesión con un usuario autorizado');
+        return false;
+      }
+
+      function renderSessionUI() {
+        const badge = document.getElementById('session-badge');
+        const banner = document.getElementById('access-denied-banner');
+        const btnAuth = document.getElementById('btn-open-auth');
+
+        if (!state.users.length) {
+          badge.className = 'session-pill ok';
+          badge.textContent = 'Modo libre (sin usuarios)';
+          btnAuth.style.display = 'none';
+          banner.style.display = 'none';
+          return;
+        }
+
+        btnAuth.style.display = 'inline-flex';
+        const u = getCurrentUser();
+        if (!u) {
+          badge.className = 'session-pill denied';
+          badge.textContent = 'Sin sesión (Solo lectura)';
+          document.getElementById('access-denied-text').textContent = 'Hay usuarios configurados. Inicia sesión con un usuario autorizado para agregar, editar o eliminar datos.';
+          banner.style.display = 'flex';
+        } else if (u.authorized) {
+          badge.className = 'session-pill ok';
+          badge.textContent = u.name + ' · Autorizado';
+          banner.style.display = 'none';
+        } else {
+          badge.className = 'session-pill denied';
+          badge.textContent = u.name + ' · Acceso denegado';
+          document.getElementById('access-denied-text').textContent = 'El usuario "' + u.name + '" tiene el acceso denegado para editar o eliminar datos.';
+          banner.style.display = 'flex';
+        }
+      }
+
       function renderHeaderStats() {
         const count = state.enrollments.length;
         const students = new Set(state.enrollments.map(e => e.studentName.trim().toLowerCase())).size;
@@ -894,6 +1155,51 @@
           btn.classList.add('active');
           document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
         });
+      });
+
+      // Auth Modal
+      function openAuthModal() {
+        if (!state.users.length) {
+          showToast('Crea usuarios en la pestaña "Usuarios, Datos y GitHub"');
+          return;
+        }
+        const sel = document.getElementById('auth-user-select');
+        sel.innerHTML = state.users.map(u =>
+          '<option value="' + u.id + '">' + escapeHtml(u.name) + (u.authorized ? ' (Autorizado)' : ' (Denegado)') + '</option>'
+        ).join('');
+        if (currentUserId && state.users.some(u => u.id === currentUserId)) {
+          sel.value = currentUserId;
+        }
+        document.getElementById('auth-pin-input').value = '';
+        document.getElementById('auth-modal').classList.add('open');
+      }
+
+      document.getElementById('btn-open-auth').addEventListener('click', openAuthModal);
+      document.getElementById('btn-banner-login').addEventListener('click', openAuthModal);
+      document.getElementById('btn-auth-cancel').addEventListener('click', () => {
+        document.getElementById('auth-modal').classList.remove('open');
+      });
+      document.getElementById('btn-auth-logout').addEventListener('click', () => {
+        currentUserId = '';
+        saveSessionUserId('');
+        renderSessionUI();
+        document.getElementById('auth-modal').classList.remove('open');
+        showToast('Sesión cerrada');
+      });
+      document.getElementById('btn-auth-login').addEventListener('click', () => {
+        const uidSel = document.getElementById('auth-user-select').value;
+        const pin = document.getElementById('auth-pin-input').value;
+        const user = state.users.find(u => u.id === uidSel);
+        if (!user) return;
+        if (user.pin !== pin) {
+          showToast('PIN / clave incorrecta');
+          return;
+        }
+        currentUserId = user.id;
+        saveSessionUserId(user.id);
+        renderSessionUI();
+        document.getElementById('auth-modal').classList.remove('open');
+        showToast(user.authorized ? ('Bienvenido, ' + user.name) : ('Sesión iniciada (acceso denegado para edición)'));
       });
 
       // Schedule selector (single select: Día / Tarde / Noche)
@@ -997,7 +1303,6 @@
           return;
         }
 
-        // Auto-completar Carnet si está vacío
         const ciInput = document.getElementById('student-ci');
         if (!ciInput.value.trim() && sug.lastRecord.ci) {
           ciInput.value = sug.lastRecord.ci;
@@ -1077,8 +1382,16 @@
         const subtotal = selected.reduce((s, c) => s + Number(c.price || 0), 0);
         const discount = Math.max(0, Number(document.getElementById('enroll-discount').value) || 0);
         const total = Math.max(0, subtotal - discount);
+        const startD = document.getElementById('enroll-date').value || todayISO();
+        const endD = document.getElementById('enroll-end-date').value;
+        const st = document.getElementById('enroll-status').value;
 
-        let html = '<div class="summary-meta"><strong>Horario:</strong> ' + escapeHtml(selectedSchedule) + ' · <strong>Modalidad:</strong> ' + escapeHtml(selectedModalities.join(', ')) + '</div>';
+        let html = '<div class="summary-meta"><strong>Horario:</strong> ' + escapeHtml(selectedSchedule) +
+          ' · <strong>Modalidad:</strong> ' + escapeHtml(selectedModalities.join(', ')) +
+          ' · <strong>Estado:</strong> ' + escapeHtml(st) +
+          ' · <strong>Inicio:</strong> ' + escapeHtml(startD) +
+          (endD ? (' · <strong>Fin:</strong> ' + escapeHtml(endD)) : '') +
+          '</div>';
         html += selected.map(c =>
           '<div class="summary-row"><span>Curso ' + escapeHtml(c.name) + '</span><span>' + formatMoney(c.price) + '</span></div>'
         ).join('');
@@ -1096,6 +1409,8 @@
         document.getElementById('student-name').value = '';
         document.getElementById('student-ci').value = '';
         document.getElementById('enroll-date').value = todayISO();
+        document.getElementById('enroll-end-date').value = '';
+        document.getElementById('enroll-status').value = 'En curso';
         document.getElementById('enroll-discount').value = '0';
         document.getElementById('enroll-note').value = '';
         selectedSchedule = 'Día';
@@ -1109,9 +1424,13 @@
       }
 
       function saveEnrollment(openReceiptAfter) {
+        if (!requireWriteAccess()) return;
+
         const name = document.getElementById('student-name').value.trim();
         const ci = document.getElementById('student-ci').value.trim();
         const date = document.getElementById('enroll-date').value || todayISO();
+        const endDate = document.getElementById('enroll-end-date').value || '';
+        const status = document.getElementById('enroll-status').value || 'En curso';
         const discount = Math.max(0, Number(document.getElementById('enroll-discount').value) || 0);
         const note = document.getElementById('enroll-note').value.trim();
         const selected = state.courses.filter(c => selectedCourseIds.includes(c.id));
@@ -1148,6 +1467,8 @@
               courseIds: selected.map(c => c.id),
               courseSnapshots: snapshots,
               date,
+              endDate,
+              status,
               discount,
               total,
               note
@@ -1167,6 +1488,8 @@
             courseIds: selected.map(c => c.id),
             courseSnapshots: snapshots,
             date,
+            endDate,
+            status,
             discount,
             total,
             note
@@ -1177,6 +1500,7 @@
 
         saveState();
         renderStudentDatalist();
+        renderManagementSummary();
         renderEnrollmentsTable();
         resetEnrollForm();
 
@@ -1186,19 +1510,38 @@
       }
 
       document.getElementById('student-name').addEventListener('input', renderSuggestion);
-      document.getElementById('enroll-date').addEventListener('change', renderSuggestion);
+      document.getElementById('enroll-date').addEventListener('change', () => { renderSuggestion(); renderEnrollSummary(); });
+      document.getElementById('enroll-end-date').addEventListener('change', renderEnrollSummary);
+      document.getElementById('enroll-status').addEventListener('change', renderEnrollSummary);
       document.getElementById('enroll-discount').addEventListener('input', renderEnrollSummary);
       document.getElementById('btn-reset-form').addEventListener('click', resetEnrollForm);
       document.getElementById('btn-save-enroll').addEventListener('click', () => saveEnrollment(false));
       document.getElementById('btn-save-and-receipt').addEventListener('click', () => saveEnrollment(true));
 
-      // TAB 2: Enrollments Table
+      // TAB 2: Management Summary & Enrollments Table
+      function renderManagementSummary() {
+        const container = document.getElementById('management-summary');
+        const total = state.enrollments.length;
+        const active = state.enrollments.filter(e => (e.status || 'En curso') === 'En curso').length;
+        const finished = state.enrollments.filter(e => e.status === 'Finalizado').length;
+        const revenue = state.enrollments.reduce((s, e) => s + Number(e.total || 0), 0);
+
+        container.innerHTML =
+          '<div class="kpi-card"><div class="kpi-label">Inscripciones</div><div class="kpi-value">' + total + '</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">En curso</div><div class="kpi-value">' + active + '</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">Finalizados</div><div class="kpi-value">' + finished + '</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">Total recaudado</div><div class="kpi-value">' + formatMoney(revenue) + '</div></div>';
+      }
+
       function renderEnrollmentsTable() {
         const tbody = document.getElementById('enrollments-tbody');
         const q = document.getElementById('search-students').value.trim().toLowerCase();
+        const statusFilter = document.getElementById('filter-status').value;
 
         const rows = state.enrollments
           .filter(e => {
+            const st = e.status || 'En curso';
+            if (statusFilter && st !== statusFilter) return false;
             if (!q) return true;
             const coursesText = (e.courseSnapshots || []).map(c => c.name).join(' ').toLowerCase();
             const modText = (e.modalities || []).join(' ').toLowerCase();
@@ -1213,7 +1556,7 @@
           .sort((a, b) => (a.date < b.date ? 1 : -1));
 
         if (!rows.length) {
-          tbody.innerHTML = '<tr><td colspan="6" class="muted" style="text-align:center; padding:20px;">Aún no hay inscripciones registradas.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" class="muted" style="text-align:center; padding:20px;">No hay inscripciones que coincidan.</td></tr>';
           return;
         }
 
@@ -1223,15 +1566,21 @@
           ).join('');
           const sched = e.schedule || 'Día';
           const mods = (e.modalities && e.modalities.length) ? e.modalities.join(', ') : 'Normal';
+          const st = e.status || 'En curso';
+          const stClass = st === 'Finalizado' ? 'badge-dark' : (st === 'Por iniciar' ? 'badge-warn' : '');
           return (
             '<tr>' +
               '<td><strong>' + escapeHtml(e.studentName) + '</strong>' +
                 (e.ci ? '<div class="muted">CI: ' + escapeHtml(e.ci) + '</div>' : '') +
                 (e.note ? '<div class="muted">' + escapeHtml(e.note) + '</div>' : '') +
               '</td>' +
-              '<td><span class="badge badge-dark">' + escapeHtml(sched) + '</span><div class="muted mt-8" style="margin-top:3px;">' + escapeHtml(mods) + '</div></td>' +
+              '<td><span class="badge badge-dark">' + escapeHtml(sched) + '</span><div class="muted" style="margin-top:3px;">' + escapeHtml(mods) + '</div></td>' +
               '<td>' + badges + '</td>' +
-              '<td>' + escapeHtml(e.date) + '</td>' +
+              '<td>' +
+                '<div>Inicio: ' + escapeHtml(e.date) + '</div>' +
+                (e.endDate ? '<div class="muted">Fin: ' + escapeHtml(e.endDate) + '</div>' : '') +
+                '<div style="margin-top:3px;"><span class="badge ' + stClass + '">' + escapeHtml(st) + '</span></div>' +
+              '</td>' +
               '<td><strong>' + formatMoney(e.total) + '</strong></td>' +
               '<td><div class="row-actions">' +
                 '<button class="btn btn-sm btn-primary" data-action="reinscribir" data-id="' + e.id + '">Reinscribir</button>' +
@@ -1253,11 +1602,14 @@
             if (action === 'recibo') {
               openReceiptModal(id);
             } else if (action === 'reinscribir') {
+              if (!requireWriteAccess()) return;
               editingEnrollmentId = null;
               document.getElementById('form-mode-title').textContent = 'Reinscribir estudiante';
               document.getElementById('student-name').value = rec.studentName;
               document.getElementById('student-ci').value = rec.ci || '';
               document.getElementById('enroll-date').value = todayISO();
+              document.getElementById('enroll-end-date').value = '';
+              document.getElementById('enroll-status').value = 'En curso';
               document.getElementById('enroll-discount').value = '0';
               document.getElementById('enroll-note').value = '';
               selectedSchedule = rec.schedule || 'Día';
@@ -1271,11 +1623,14 @@
               renderSuggestion();
               document.querySelector('.tab-btn[data-tab="inscribir"]').click();
             } else if (action === 'editar') {
+              if (!requireWriteAccess()) return;
               editingEnrollmentId = rec.id;
               document.getElementById('form-mode-title').textContent = 'Editar inscripción';
               document.getElementById('student-name').value = rec.studentName;
               document.getElementById('student-ci').value = rec.ci || '';
               document.getElementById('enroll-date').value = rec.date;
+              document.getElementById('enroll-end-date').value = rec.endDate || '';
+              document.getElementById('enroll-status').value = rec.status || 'En curso';
               document.getElementById('enroll-discount').value = String(rec.discount || 0);
               document.getElementById('enroll-note').value = rec.note || '';
               selectedSchedule = rec.schedule || 'Día';
@@ -1288,10 +1643,12 @@
               renderSuggestion();
               document.querySelector('.tab-btn[data-tab="inscribir"]').click();
             } else if (action === 'eliminar') {
+              if (!requireWriteAccess()) return;
               openConfirm('Eliminar inscripción', '¿Eliminar la inscripción de ' + rec.studentName + '?', () => {
                 state.enrollments = state.enrollments.filter(e => e.id !== id);
                 saveState();
                 renderStudentDatalist();
+                renderManagementSummary();
                 renderEnrollmentsTable();
                 showToast('Inscripción eliminada');
               });
@@ -1301,6 +1658,7 @@
       }
 
       document.getElementById('search-students').addEventListener('input', renderEnrollmentsTable);
+      document.getElementById('filter-status').addEventListener('change', renderEnrollmentsTable);
 
       // TAB 3: Precios y Cursos
       function renderCoursesTable() {
@@ -1320,6 +1678,7 @@
 
         tbody.querySelectorAll('input[data-course-field]').forEach(inp => {
           inp.addEventListener('change', () => {
+            if (!requireWriteAccess()) { renderCoursesTable(); return; }
             const c = state.courses.find(x => x.id === inp.dataset.id);
             if (!c) return;
             if (inp.dataset.courseField === 'name') {
@@ -1336,6 +1695,7 @@
 
         tbody.querySelectorAll('button[data-move]').forEach(btn => {
           btn.addEventListener('click', () => {
+            if (!requireWriteAccess()) return;
             const i = Number(btn.dataset.idx);
             const target = btn.dataset.move === 'up' ? i - 1 : i + 1;
             if (target < 0 || target >= state.courses.length) return;
@@ -1350,6 +1710,7 @@
 
         tbody.querySelectorAll('button[data-del-course]').forEach(btn => {
           btn.addEventListener('click', () => {
+            if (!requireWriteAccess()) return;
             const id = btn.dataset.delCourse;
             const c = state.courses.find(x => x.id === id);
             openConfirm('Eliminar curso', '¿Eliminar el curso "' + (c ? c.name : '') + '"?', () => {
@@ -1366,6 +1727,7 @@
       }
 
       document.getElementById('btn-apply-bulk-price').addEventListener('click', () => {
+        if (!requireWriteAccess()) return;
         const val = Number(document.getElementById('bulk-price-input').value);
         if (isNaN(val) || val < 0 || document.getElementById('bulk-price-input').value.trim() === '') {
           showToast('Escribe un precio válido');
@@ -1380,6 +1742,7 @@
       });
 
       document.getElementById('btn-add-course').addEventListener('click', () => {
+        if (!requireWriteAccess()) return;
         const name = document.getElementById('new-course-name').value.trim();
         const price = Math.max(0, Number(document.getElementById('new-course-price').value) || 0);
         if (!name) {
@@ -1403,6 +1766,7 @@
       }
 
       document.getElementById('btn-save-settings').addEventListener('click', () => {
+        if (!requireWriteAccess()) return;
         state.settings.monthsPerLevel = Math.max(0.5, Number(document.getElementById('setting-months-per-level').value) || 1.5);
         state.settings.currency = document.getElementById('setting-currency').value.trim() || 'Bs.';
         state.settings.receiptTitle = document.getElementById('setting-receipt-title').value.trim() || 'RECIBO DE INSCRIPCIÓN';
@@ -1410,10 +1774,106 @@
         saveState();
         renderCourseSelector();
         renderEnrollSummary();
+        renderManagementSummary();
         renderEnrollmentsTable();
         renderCoursesTable();
         renderSuggestion();
         showToast('Configuración guardada');
+      });
+
+      // TAB 4: Users Control (Max 3)
+      function renderUsersTable() {
+        const tbody = document.getElementById('users-tbody');
+        document.getElementById('users-count-label').textContent = state.users.length + ' / ' + MAX_USERS + ' usuarios';
+        document.getElementById('btn-add-user').disabled = state.users.length >= MAX_USERS;
+
+        if (!state.users.length) {
+          tbody.innerHTML = '<tr><td colspan="3" class="muted" style="text-align:center; padding:14px;">No hay usuarios creados. Actualmente el sistema está en modo libre.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = state.users.map(u => {
+          const isMe = u.id === currentUserId;
+          const badge = u.authorized
+            ? '<span class="badge">Autorizado</span>'
+            : '<span class="badge badge-danger">Denegado</span>';
+          const toggleLabel = u.authorized ? 'Denegar acceso' : 'Autorizar acceso';
+          return (
+            '<tr>' +
+              '<td><strong>' + escapeHtml(u.name) + '</strong>' + (isMe ? ' <span class="muted">(Sesión actual)</span>' : '') + '</td>' +
+              '<td>' + badge + '</td>' +
+              '<td><div class="row-actions">' +
+                '<button class="btn btn-sm" data-user-toggle="' + u.id + '">' + toggleLabel + '</button>' +
+                '<button class="btn btn-sm btn-danger" data-user-del="' + u.id + '">✕</button>' +
+              '</div></td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        tbody.querySelectorAll('button[data-user-toggle]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!requireWriteAccess()) return;
+            const u = state.users.find(x => x.id === btn.dataset.userToggle);
+            if (!u) return;
+            u.authorized = !u.authorized;
+            saveState();
+            renderUsersTable();
+            renderSessionUI();
+            showToast(u.name + ': ' + (u.authorized ? 'Acceso autorizado' : 'Acceso denegado'));
+          });
+        });
+
+        tbody.querySelectorAll('button[data-user-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!requireWriteAccess()) return;
+            const id = btn.dataset.userDel;
+            const u = state.users.find(x => x.id === id);
+            openConfirm('Eliminar usuario', '¿Eliminar al usuario "' + (u ? u.name : '') + '"?', () => {
+              state.users = state.users.filter(x => x.id !== id);
+              if (currentUserId === id) {
+                currentUserId = '';
+                saveSessionUserId('');
+              }
+              saveState();
+              renderUsersTable();
+              renderSessionUI();
+              showToast('Usuario eliminado');
+            });
+          });
+        });
+      }
+
+      document.getElementById('btn-add-user').addEventListener('click', () => {
+        if (state.users.length > 0 && !requireWriteAccess()) return;
+        if (state.users.length >= MAX_USERS) {
+          showToast('Máximo permitido: ' + MAX_USERS + ' usuarios');
+          return;
+        }
+        const name = document.getElementById('new-user-name').value.trim();
+        const pin = document.getElementById('new-user-pin').value.trim();
+        const authorized = document.getElementById('new-user-auth').value === 'true';
+
+        if (!name || !pin) {
+          showToast('Escribe el nombre y la clave del usuario');
+          return;
+        }
+        if (state.users.some(u => u.name.toLowerCase() === name.toLowerCase())) {
+          showToast('Ya existe un usuario con ese nombre');
+          return;
+        }
+
+        const newUser = { id: uid('u'), name, pin, authorized };
+        state.users.push(newUser);
+        if (state.users.length === 1 && authorized) {
+          currentUserId = newUser.id;
+          saveSessionUserId(newUser.id);
+        }
+        document.getElementById('new-user-name').value = '';
+        document.getElementById('new-user-pin').value = '';
+        saveState();
+        renderUsersTable();
+        renderSessionUI();
+        showToast('Usuario "' + name + '" creado');
       });
 
       // Receipt Modal
@@ -1424,7 +1884,9 @@
         document.getElementById('receipt-title').value = state.settings.receiptTitle || 'RECIBO DE INSCRIPCIÓN';
         document.getElementById('receipt-org').value = state.settings.orgName || '';
         document.getElementById('receipt-number').value = rec.receiptNo || '0001';
+        document.getElementById('receipt-status').value = rec.status || 'En curso';
         document.getElementById('receipt-date').value = rec.date;
+        document.getElementById('receipt-end-date').value = rec.endDate || '—';
         document.getElementById('receipt-student').value = rec.studentName;
         document.getElementById('receipt-ci').value = rec.ci || '';
         document.getElementById('receipt-schedule').value = rec.schedule || 'Día';
@@ -1461,7 +1923,9 @@
         const title = document.getElementById('receipt-title').value;
         const org = document.getElementById('receipt-org').value;
         const no = document.getElementById('receipt-number').value;
+        const st = document.getElementById('receipt-status').value;
         const date = document.getElementById('receipt-date').value;
+        const endDate = document.getElementById('receipt-end-date').value;
         const student = document.getElementById('receipt-student').value;
         const ci = document.getElementById('receipt-ci').value;
         const sched = document.getElementById('receipt-schedule').value;
@@ -1474,7 +1938,8 @@
         const text = [
           title,
           org ? org : null,
-          'N.º: ' + no + ' | Inicio: ' + date,
+          'N.º: ' + no + ' | Estado: ' + st,
+          'Inicio: ' + date + (endDate && endDate !== '—' ? ' | Fin: ' + endDate : ''),
           'Estudiante: ' + student + (ci ? ' | CI: ' + ci : ''),
           'Horario: ' + sched + ' | Modalidad: ' + mod,
           rows,
@@ -1543,6 +2008,7 @@
       });
 
       document.getElementById('input-import-json').addEventListener('change', (ev) => {
+        if (!requireWriteAccess()) { ev.target.value = ''; return; }
         const file = ev.target.files[0];
         if (!file) return;
         const reader = new FileReader();
@@ -1553,6 +2019,7 @@
               showToast('Archivo JSON inválido');
               return;
             }
+            if (!Array.isArray(parsed.users)) parsed.users = state.users || [];
             state = parsed;
             saveState();
             renderAll();
@@ -1584,6 +2051,7 @@
       }
 
       document.getElementById('btn-gh-push').addEventListener('click', async () => {
+        if (!requireWriteAccess()) return;
         const cfg = getGhInputs();
         const statusEl = document.getElementById('gh-status');
         if (!cfg.repo || !cfg.token) {
@@ -1656,6 +2124,7 @@
           if (!parsed.courses || !parsed.enrollments || !parsed.settings) {
             throw new Error('Formato de datos inválido');
           }
+          if (!Array.isArray(parsed.users)) parsed.users = [];
           state = parsed;
           saveState();
           renderAll();
@@ -1668,14 +2137,17 @@
 
       function renderAll() {
         renderHeaderStats();
+        renderSessionUI();
         renderStudentDatalist();
         renderScheduleSelector();
         renderModalitySelector();
         renderCourseSelector();
         renderEnrollSummary();
+        renderManagementSummary();
         renderEnrollmentsTable();
         renderCoursesTable();
         renderSettingsForm();
+        renderUsersTable();
         renderSuggestion();
       }
 
