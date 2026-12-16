@@ -47,35 +47,7 @@
       "price": 1250
     }
   ],
-  "enrollments": [
-    {
-      "id": "e_mxq5og1z_1w9i",
-      "receiptNo": "0002",
-      "studentName": "David Ordoñez Salas",
-      "courseIds": [
-        "c2"
-      ],
-      "courseSnapshots": [
-        {
-          "id": "c2",
-          "name": "1.2",
-          "price": 1250
-        }
-      ],
-      "date": "2026-12-22",
-      "discount": 0,
-      "total": 1250,
-      "note": "Mañana",
-      "ci": "9697749",
-      "schedule": "Día",
-      "modalities": [
-        "Normal"
-      ],
-      "endDate": "",
-      "status": "Por iniciar",
-      "code": "GZ-39EZ"
-    }
-  ],
+  "enrollments": [],
   "users": [
     {
       "id": "u_sec",
