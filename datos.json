@@ -50,43 +50,6 @@
   ],
   "enrollments": [
     {
-      "id": "e_mxqkohr3_inna",
-      "code": "GZ-Q6G2",
-      "receiptNo": "0008",
-      "studentName": "Cecilia Castaño",
-      "ci": "74698749",
-      "phone": "33106266",
-      "schedules": [
-        "Día"
-      ],
-      "schedule": "Día",
-      "modalities": [
-        "Normal"
-      ],
-      "payments": [
-        "Efectivo"
-      ],
-      "matriculaStatus": "si",
-      "matriculaAmount": 600,
-      "matriculaPaidDate": "2026-12-16",
-      "courseIds": [
-        "c2"
-      ],
-      "courseSnapshots": [
-        {
-          "id": "c2",
-          "name": "A1.2",
-          "price": 1250
-        }
-      ],
-      "date": "2026-12-16",
-      "endDate": "",
-      "status": "Por iniciar",
-      "discount": 0,
-      "total": 1850,
-      "note": ""
-    },
-    {
       "id": "e_mxqhx9wf_m1jb",
       "code": "GZ-DJK9",
       "receiptNo": "0007",
