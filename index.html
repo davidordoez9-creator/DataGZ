@@ -36,10 +36,56 @@
       line-height: 1.45;
     }
 
+    /* Pantalla de acceso obligatorio */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--bg);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--goethe);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .login-title {
+      margin: 0 0 4px 0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .login-sub {
+      margin: 0 0 18px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .login-error {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
     .app {
       max-width: 920px;
       margin: 0 auto;
       padding: 18px 16px 40px;
+      display: none;
     }
 
     header {
@@ -103,10 +149,10 @@
       border-color: var(--goethe-border);
       color: var(--dark);
     }
-    .session-pill.denied {
-      background: var(--danger-soft);
-      border-color: #fecaca;
-      color: var(--danger);
+    .session-pill.readonly {
+      background: var(--warn-soft);
+      border-color: #fde047;
+      color: var(--warn-text);
     }
 
     .tabs {
@@ -217,6 +263,12 @@
       box-shadow: 0 0 0 3px var(--goethe-soft);
     }
 
+    input:disabled, select:disabled {
+      background: #f4f5f6;
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -274,13 +326,14 @@
       user-select: none;
       transition: all 0.12s ease;
     }
-    .pill-btn:hover { border-color: #aeb6be; background: #f9fafb; }
+    .pill-btn:hover:not(:disabled) { border-color: #aeb6be; background: #f9fafb; }
     .pill-btn.selected {
       background: var(--goethe-soft);
       border-color: var(--goethe-dark);
       color: var(--dark);
       box-shadow: inset 0 0 0 1px var(--goethe-dark);
     }
+    .pill-btn:disabled { opacity: 0.7; cursor: not-allowed; }
 
     .course-grid {
       display: grid;
@@ -308,6 +361,10 @@
       background: var(--goethe-soft);
       box-shadow: inset 0 0 0 1px var(--goethe-dark);
     }
+    .course-chip.readonly {
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
 
     .course-name { font-weight: 700; font-size: 13px; }
     .course-price { font-size: 12px; color: var(--muted); }
@@ -328,18 +385,13 @@
       font-size: 13px;
     }
 
-    .access-banner {
-      background: var(--danger-soft);
-      border: 1px solid #fecaca;
-      color: var(--danger);
+    .readonly-banner {
+      background: var(--warn-soft);
+      border: 1px solid #fde047;
+      color: var(--warn-text);
       padding: 10px 14px;
       border-radius: 8px;
       margin-bottom: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
       font-size: 13px;
       font-weight: 600;
     }
@@ -552,7 +604,29 @@
   </style>
 </head>
 <body>
-  <div class="app">
+  <!-- PANTALLA DE ACCESO PRIVADO OBLIGATORIO -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <h1 class="login-title">Inscripciones · Alemán</h1>
+      <p class="login-sub">Sistema privado. Ingresa tu usuario y PIN de autorización.</p>
+
+      <div>
+        <label for="login-username">Usuario</label>
+        <input type="text" id="login-username" placeholder="usuario" autocomplete="off">
+      </div>
+      <div class="mt-12">
+        <label for="login-pin">PIN de autorización</label>
+        <input type="password" id="login-pin" placeholder="••••">
+      </div>
+
+      <div id="login-error" class="login-error"></div>
+
+      <button type="button" class="btn btn-primary mt-12" id="btn-login-submit" style="width:100%;">Ingresar</button>
+    </div>
+  </div>
+
+  <!-- APLICACIÓN PRINCIPAL -->
+  <div class="app" id="main-app">
     <header class="no-print">
       <div>
         <h1 class="app-title" id="header-app-name">Inscripciones · Alemán</h1>
@@ -560,21 +634,20 @@
       </div>
       <div class="header-right">
         <div class="session-bar">
-          <span class="session-pill" id="session-badge">Modo libre</span>
-          <button type="button" class="btn btn-sm" id="btn-open-auth">Cambiar usuario</button>
+          <span class="session-pill" id="session-badge"></span>
+          <button type="button" class="btn btn-sm" id="btn-logout">Cerrar sesión</button>
         </div>
         <nav class="tabs">
           <button class="tab-btn active" data-tab="inscribir">Inscribir</button>
           <button class="tab-btn" data-tab="estudiantes">Estudiantes</button>
           <button class="tab-btn" data-tab="cursos">Precios y Cursos</button>
-          <button class="tab-btn" data-tab="datos">Usuarios, Datos y GitHub</button>
+          <button class="tab-btn" data-tab="datos" id="tab-btn-datos">Usuarios, Datos y GitHub</button>
         </nav>
       </div>
     </header>
 
-    <div id="access-denied-banner" class="access-banner no-print" style="display:none;">
-      <span id="access-denied-text">Modo solo lectura: inicia sesión con un usuario autorizado para agregar, editar o eliminar datos.</span>
-      <button type="button" class="btn btn-sm btn-dark" id="btn-banner-login">Iniciar sesión</button>
+    <div id="readonly-banner" class="readonly-banner no-print" style="display:none;">
+      Modo solo lectura (dirección): puedes consultar inscripciones, precios y ver recibos, pero no puedes registrar ni modificar datos.
     </div>
 
     <!-- TAB 1: INSCRIBIR -->
@@ -658,7 +731,7 @@
           <div class="muted">Selecciona al menos un curso para ver el resumen.</div>
         </div>
 
-        <div class="flex-between mt-12">
+        <div class="flex-between mt-12" id="enroll-submit-row">
           <button class="btn btn-primary" id="btn-save-enroll" type="button">Guardar inscripción</button>
           <button class="btn btn-dark" id="btn-save-and-receipt" type="button">Guardar y generar recibo</button>
         </div>
@@ -705,7 +778,7 @@
       <div class="card">
         <div class="card-title">
           <span>Menú de precios y niveles</span>
-          <div style="display:flex; gap:6px; align-items:center;">
+          <div id="bulk-price-controls" style="display:flex; gap:6px; align-items:center;">
             <input type="number" id="bulk-price-input" min="0" step="1" placeholder="Precio único" style="width:120px;">
             <button class="btn btn-sm" id="btn-apply-bulk-price" type="button">Aplicar a todos</button>
           </div>
@@ -726,7 +799,7 @@
           </table>
         </div>
 
-        <div class="grid-2 mt-12" style="align-items: end;">
+        <div class="grid-2 mt-12" id="add-course-controls" style="align-items: end;">
           <div>
             <label for="new-course-name">Agregar nuevo curso / nivel</label>
             <input type="text" id="new-course-name" placeholder="Ej: 2.3 o B1.1">
@@ -764,26 +837,28 @@
             <input type="text" id="setting-org-name" placeholder="Cursos de Idioma Alemán">
           </div>
         </div>
-        <div class="mt-12">
+        <div class="mt-12" id="save-settings-row">
           <button class="btn btn-primary" id="btn-save-settings" type="button">Guardar configuración</button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: USUARIOS, DATOS Y GITHUB -->
+    <!-- TAB 4: USUARIOS, DATOS Y GITHUB (SOLO SUPERUSUARIO TÉCNICO) -->
     <section id="tab-datos" class="panel">
       <div class="card">
         <div class="card-title">
-          <span>Control de usuarios y acceso (máximo 3)</span>
-          <span class="muted" id="users-count-label">0 / 3 usuarios</span>
+          <span>Control de usuarios y permisos (máximo 3)</span>
+          <span class="muted" id="users-count-label">3 / 3 usuarios</span>
         </div>
-        <p class="muted" style="margin-top:0;">Crea hasta 3 usuarios y autoriza o deniega directamente quién puede agregar, editar o eliminar datos en esta sesión.</p>
+        <p class="muted" style="margin-top:0;">Solo el usuario <strong>técnico</strong> (superusuario) puede ver esta sección, autorizar o denegar accesos, y crear o eliminar usuarios.</p>
 
         <div style="overflow-x: auto;">
           <table>
             <thead>
               <tr>
                 <th>Usuario</th>
+                <th>PIN</th>
+                <th>Rol</th>
                 <th>Acceso</th>
                 <th>Acciones</th>
               </tr>
@@ -792,14 +867,22 @@
           </table>
         </div>
 
-        <div class="grid-3 mt-12" style="align-items: end;">
+        <div class="grid-2 mt-12" style="align-items: end;">
           <div>
-            <label for="new-user-name">Nombre de usuario</label>
-            <input type="text" id="new-user-name" placeholder="Ej: Secretaría">
+            <label for="new-user-name">Nombre de usuario (en minúscula)</label>
+            <input type="text" id="new-user-name" placeholder="ej: secretaria">
           </div>
           <div>
-            <label for="new-user-pin">PIN / Clave</label>
-            <input type="password" id="new-user-pin" placeholder="Ej: 1234">
+            <label for="new-user-pin">PIN</label>
+            <input type="text" id="new-user-pin" placeholder="ej: 1994">
+          </div>
+          <div>
+            <label for="new-user-role">Rol</label>
+            <select id="new-user-role">
+              <option value="secretaria">Inscripción y precios (secretaria)</option>
+              <option value="lectura">Solo lectura (dirección)</option>
+              <option value="superusuario">Superusuario (técnico)</option>
+            </select>
           </div>
           <div style="display:flex; gap:8px; align-items:end;">
             <select id="new-user-auth">
@@ -927,30 +1010,6 @@
     </div>
   </div>
 
-  <!-- MODAL INICIO DE SESIÓN -->
-  <div id="auth-modal" class="modal-backdrop">
-    <div class="modal" style="max-width:400px;">
-      <h3 style="margin:0 0 10px 0; font-size:16px;">Acceso de usuario</h3>
-      <div id="auth-modal-body">
-        <div class="mt-8">
-          <label for="auth-user-select">Selecciona tu usuario</label>
-          <select id="auth-user-select"></select>
-        </div>
-        <div class="mt-12">
-          <label for="auth-pin-input">PIN / Clave</label>
-          <input type="password" id="auth-pin-input" placeholder="Ingresa tu clave">
-        </div>
-      </div>
-      <div class="flex-between mt-12">
-        <button type="button" class="btn btn-sm" id="btn-auth-logout">Cerrar sesión</button>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn" id="btn-auth-cancel">Cancelar</button>
-          <button type="button" class="btn btn-primary" id="btn-auth-login">Entrar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- MODAL CONFIRMACIÓN -->
   <div id="confirm-modal" class="modal-backdrop">
     <div class="modal" style="max-width:380px;">
@@ -969,8 +1028,22 @@
     (function () {
       const STORAGE_KEY = 'aleman_inscripciones_v1';
       const GH_CONFIG_KEY = 'aleman_gh_config_v1';
-      const SESSION_USER_KEY = 'aleman_session_user_v1';
+      const SESSION_USER_KEY = 'aleman_active_session_v2';
       const MAX_USERS = 3;
+
+      const defaultUsers = [
+        { id: 'u_sec', name: 'secretaria', pin: '1994', role: 'secretaria', authorized: true },
+        { id: 'u_tec', name: 'técnico', pin: '0506', role: 'superusuario', authorized: true },
+        { id: 'u_dir', name: 'dirección', pin: '6667', role: 'lectura', authorized: true }
+      ];
+
+      function normalizeText(str) {
+        return String(str || '')
+          .trim()
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
 
       function todayISO() {
         const d = new Date();
@@ -995,7 +1068,7 @@
           { id: 'c6', name: '2.2', price: 1250 }
         ],
         enrollments: [],
-        users: []
+        users: JSON.parse(JSON.stringify(defaultUsers))
       };
 
       function loadState() {
@@ -1007,7 +1080,17 @@
             return JSON.parse(JSON.stringify(defaultState));
           }
           parsed.enrollments = parsed.enrollments.filter(e => e && e.studentName && e.studentName.trim() !== '');
-          if (!Array.isArray(parsed.users)) parsed.users = [];
+          if (!Array.isArray(parsed.users) || parsed.users.length === 0) {
+            parsed.users = JSON.parse(JSON.stringify(defaultUsers));
+          } else {
+            // Asegurar que existan roles definidos
+            parsed.users = parsed.users.map(u => ({
+              ...u,
+              name: String(u.name || '').toLowerCase(),
+              role: u.role || (normalizeText(u.name) === 'tecnico' ? 'superusuario' : (normalizeText(u.name) === 'direccion' ? 'lectura' : 'secretaria')),
+              authorized: u.authorized !== false
+            }));
+          }
           return parsed;
         } catch (e) {
           return JSON.parse(JSON.stringify(defaultState));
@@ -1040,7 +1123,7 @@
 
       function loadSessionUserId() {
         try {
-          return localStorage.getItem(SESSION_USER_KEY) || '';
+          return sessionStorage.getItem(SESSION_USER_KEY) || '';
         } catch (e) {
           return '';
         }
@@ -1048,8 +1131,8 @@
 
       function saveSessionUserId(id) {
         try {
-          if (id) localStorage.setItem(SESSION_USER_KEY, id);
-          else localStorage.removeItem(SESSION_USER_KEY);
+          if (id) sessionStorage.setItem(SESSION_USER_KEY, id);
+          else sessionStorage.removeItem(SESSION_USER_KEY);
         } catch (e) {}
       }
 
@@ -1086,55 +1169,137 @@
         return state.settings.currency + ' ' + num.toFixed(0);
       }
 
-      // Access Control Helpers
+      // Role & Permission helpers
       function getCurrentUser() {
-        if (!state.users.length) return null;
         return state.users.find(u => u.id === currentUserId) || null;
       }
 
-      function isAuthorizedToEdit() {
-        if (!state.users.length) return true; // Sin usuarios creados: acceso libre inicial
+      function isSuperUser() {
         const u = getCurrentUser();
-        return Boolean(u && u.authorized);
+        return Boolean(u && u.authorized && u.role === 'superusuario');
+      }
+
+      function canWrite() {
+        const u = getCurrentUser();
+        return Boolean(u && u.authorized && (u.role === 'superusuario' || u.role === 'secretaria'));
       }
 
       function requireWriteAccess() {
-        if (isAuthorizedToEdit()) return true;
-        showToast('Acceso denegado: inicia sesión con un usuario autorizado');
+        if (canWrite()) return true;
+        showToast('Acceso de solo lectura: no tienes permiso para modificar datos');
         return false;
       }
 
-      function renderSessionUI() {
-        const badge = document.getElementById('session-badge');
-        const banner = document.getElementById('access-denied-banner');
-        const btnAuth = document.getElementById('btn-open-auth');
+      function requireSuperUser() {
+        if (isSuperUser()) return true;
+        showToast('Solo el usuario técnico tiene permiso para esta acción');
+        return false;
+      }
 
-        if (!state.users.length) {
-          badge.className = 'session-pill ok';
-          badge.textContent = 'Modo libre (sin usuarios)';
-          btnAuth.style.display = 'none';
-          banner.style.display = 'none';
+      function applyRolePermissionsUI() {
+        const u = getCurrentUser();
+        const loginEl = document.getElementById('login-screen');
+        const appEl = document.getElementById('main-app');
+
+        if (!u || !u.authorized) {
+          loginEl.style.display = 'flex';
+          appEl.style.display = 'none';
           return;
         }
 
-        btnAuth.style.display = 'inline-flex';
-        const u = getCurrentUser();
-        if (!u) {
-          badge.className = 'session-pill denied';
-          badge.textContent = 'Sin sesión (Solo lectura)';
-          document.getElementById('access-denied-text').textContent = 'Hay usuarios configurados. Inicia sesión con un usuario autorizado para agregar, editar o eliminar datos.';
-          banner.style.display = 'flex';
-        } else if (u.authorized) {
-          badge.className = 'session-pill ok';
-          badge.textContent = u.name + ' · Autorizado';
-          banner.style.display = 'none';
-        } else {
-          badge.className = 'session-pill denied';
-          badge.textContent = u.name + ' · Acceso denegado';
-          document.getElementById('access-denied-text').textContent = 'El usuario "' + u.name + '" tiene el acceso denegado para editar o eliminar datos.';
-          banner.style.display = 'flex';
+        loginEl.style.display = 'none';
+        appEl.style.display = 'block';
+
+        const badge = document.getElementById('session-badge');
+        const readonlyBanner = document.getElementById('readonly-banner');
+        const tabDatosBtn = document.getElementById('tab-btn-datos');
+        const tabDatosPanel = document.getElementById('tab-datos');
+
+        const superU = isSuperUser();
+        const writable = canWrite();
+
+        // Visibilidad de pestaña Usuarios, Datos y GitHub (solo técnico)
+        tabDatosBtn.style.display = superU ? 'inline-flex' : 'none';
+        if (!superU && tabDatosPanel.classList.contains('active')) {
+          document.querySelector('.tab-btn[data-tab="inscribir"]').click();
         }
+
+        // Etiqueta de sesión
+        if (superU) {
+          badge.className = 'session-pill ok';
+          badge.textContent = u.name + ' · Superusuario';
+        } else if (writable) {
+          badge.className = 'session-pill ok';
+          badge.textContent = u.name + ' · Inscripción y precios';
+        } else {
+          badge.className = 'session-pill readonly';
+          badge.textContent = u.name + ' · Solo lectura';
+        }
+
+        readonlyBanner.style.display = writable ? 'none' : 'block';
+
+        // Bloquear/desbloquear campos en Inscribir y Precios según permiso
+        const enrollInputs = ['student-name', 'student-ci', 'enroll-date', 'enroll-end-date', 'enroll-status', 'enroll-discount', 'enroll-note'];
+        enrollInputs.forEach(id => {
+          document.getElementById(id).disabled = !writable;
+        });
+        document.querySelectorAll('#schedule-selector .pill-btn, #modality-selector .pill-btn').forEach(b => {
+          b.disabled = !writable;
+        });
+        document.getElementById('enroll-submit-row').style.display = writable ? 'flex' : 'none';
+        document.getElementById('btn-reset-form').style.display = writable ? 'inline-flex' : 'none';
+
+        document.getElementById('bulk-price-controls').style.display = writable ? 'flex' : 'none';
+        document.getElementById('add-course-controls').style.display = writable ? 'grid' : 'none';
+        document.getElementById('save-settings-row').style.display = writable ? 'block' : 'none';
+        ['setting-months-per-level', 'setting-currency', 'setting-receipt-title', 'setting-org-name'].forEach(id => {
+          document.getElementById(id).disabled = !writable;
+        });
       }
+
+      // Login & Logout
+      function attemptLogin() {
+        const rawUser = document.getElementById('login-username').value;
+        const pin = document.getElementById('login-pin').value.trim();
+        const errEl = document.getElementById('login-error');
+
+        const normInput = normalizeText(rawUser);
+        const user = state.users.find(u => normalizeText(u.name) === normInput);
+
+        if (!user || user.pin !== pin) {
+          errEl.textContent = 'Usuario o PIN incorrecto.';
+          errEl.style.display = 'block';
+          return;
+        }
+        if (!user.authorized) {
+          errEl.textContent = 'Acceso denegado para este usuario. Contacta al técnico.';
+          errEl.style.display = 'block';
+          return;
+        }
+
+        errEl.style.display = 'none';
+        currentUserId = user.id;
+        saveSessionUserId(user.id);
+        document.getElementById('login-username').value = '';
+        document.getElementById('login-pin').value = '';
+        renderAll();
+        showToast('Bienvenido, ' + user.name);
+      }
+
+      document.getElementById('btn-login-submit').addEventListener('click', attemptLogin);
+      document.getElementById('login-pin').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') attemptLogin();
+      });
+      document.getElementById('login-username').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') document.getElementById('login-pin').focus();
+      });
+
+      document.getElementById('btn-logout').addEventListener('click', () => {
+        currentUserId = '';
+        saveSessionUserId('');
+        applyRolePermissionsUI();
+        showToast('Sesión cerrada');
+      });
 
       function renderHeaderStats() {
         const count = state.enrollments.length;
@@ -1150,56 +1315,12 @@
       // Tabs
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+          if (btn.dataset.tab === 'datos' && !isSuperUser()) return;
           document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
           document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
           btn.classList.add('active');
           document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
         });
-      });
-
-      // Auth Modal
-      function openAuthModal() {
-        if (!state.users.length) {
-          showToast('Crea usuarios en la pestaña "Usuarios, Datos y GitHub"');
-          return;
-        }
-        const sel = document.getElementById('auth-user-select');
-        sel.innerHTML = state.users.map(u =>
-          '<option value="' + u.id + '">' + escapeHtml(u.name) + (u.authorized ? ' (Autorizado)' : ' (Denegado)') + '</option>'
-        ).join('');
-        if (currentUserId && state.users.some(u => u.id === currentUserId)) {
-          sel.value = currentUserId;
-        }
-        document.getElementById('auth-pin-input').value = '';
-        document.getElementById('auth-modal').classList.add('open');
-      }
-
-      document.getElementById('btn-open-auth').addEventListener('click', openAuthModal);
-      document.getElementById('btn-banner-login').addEventListener('click', openAuthModal);
-      document.getElementById('btn-auth-cancel').addEventListener('click', () => {
-        document.getElementById('auth-modal').classList.remove('open');
-      });
-      document.getElementById('btn-auth-logout').addEventListener('click', () => {
-        currentUserId = '';
-        saveSessionUserId('');
-        renderSessionUI();
-        document.getElementById('auth-modal').classList.remove('open');
-        showToast('Sesión cerrada');
-      });
-      document.getElementById('btn-auth-login').addEventListener('click', () => {
-        const uidSel = document.getElementById('auth-user-select').value;
-        const pin = document.getElementById('auth-pin-input').value;
-        const user = state.users.find(u => u.id === uidSel);
-        if (!user) return;
-        if (user.pin !== pin) {
-          showToast('PIN / clave incorrecta');
-          return;
-        }
-        currentUserId = user.id;
-        saveSessionUserId(user.id);
-        renderSessionUI();
-        document.getElementById('auth-modal').classList.remove('open');
-        showToast(user.authorized ? ('Bienvenido, ' + user.name) : ('Sesión iniciada (acceso denegado para edición)'));
       });
 
       // Schedule selector (single select: Día / Tarde / Noche)
@@ -1211,6 +1332,7 @@
 
       document.querySelectorAll('#schedule-selector .pill-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+          if (!canWrite()) return;
           selectedSchedule = btn.dataset.schedule;
           renderScheduleSelector();
           renderEnrollSummary();
@@ -1226,6 +1348,7 @@
 
       document.querySelectorAll('#modality-selector .pill-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+          if (!canWrite()) return;
           const mod = btn.dataset.modality;
           if (selectedModalities.includes(mod)) {
             if (selectedModalities.length > 1) {
@@ -1294,6 +1417,8 @@
 
       function renderSuggestion() {
         const container = document.getElementById('suggestion-container');
+        if (!canWrite()) { container.innerHTML = ''; return; }
+
         const name = document.getElementById('student-name').value;
         const date = document.getElementById('enroll-date').value;
         const sug = computeSuggestion(name, date);
@@ -1344,6 +1469,7 @@
 
       function renderCourseSelector() {
         const container = document.getElementById('course-selector');
+        const writable = canWrite();
         if (!state.courses.length) {
           container.innerHTML = '<div class="muted">No hay cursos configurados. Agrega uno en "Precios y Cursos".</div>';
           return;
@@ -1351,7 +1477,7 @@
         container.innerHTML = state.courses.map(c => {
           const isSel = selectedCourseIds.includes(c.id);
           return (
-            '<div class="course-chip ' + (isSel ? 'selected' : '') + '" data-course-id="' + c.id + '">' +
+            '<div class="course-chip ' + (isSel ? 'selected ' : '') + (!writable ? 'readonly' : '') + '" data-course-id="' + c.id + '">' +
               '<span class="course-name">' + escapeHtml(c.name) + '</span>' +
               '<span class="course-price">' + formatMoney(c.price) + '</span>' +
             '</div>'
@@ -1360,6 +1486,7 @@
 
         container.querySelectorAll('.course-chip').forEach(chip => {
           chip.addEventListener('click', () => {
+            if (!canWrite()) return;
             const id = chip.dataset.courseId;
             if (selectedCourseIds.includes(id)) {
               selectedCourseIds = selectedCourseIds.filter(x => x !== id);
@@ -1537,6 +1664,7 @@
         const tbody = document.getElementById('enrollments-tbody');
         const q = document.getElementById('search-students').value.trim().toLowerCase();
         const statusFilter = document.getElementById('filter-status').value;
+        const writable = canWrite();
 
         const rows = state.enrollments
           .filter(e => {
@@ -1568,6 +1696,12 @@
           const mods = (e.modalities && e.modalities.length) ? e.modalities.join(', ') : 'Normal';
           const st = e.status || 'En curso';
           const stClass = st === 'Finalizado' ? 'badge-dark' : (st === 'Por iniciar' ? 'badge-warn' : '');
+          const writeBtns = writable
+            ? '<button class="btn btn-sm btn-primary" data-action="reinscribir" data-id="' + e.id + '">Reinscribir</button>' +
+              '<button class="btn btn-sm" data-action="editar" data-id="' + e.id + '">Editar</button>' +
+              '<button class="btn btn-sm btn-danger" data-action="eliminar" data-id="' + e.id + '">✕</button>'
+            : '';
+
           return (
             '<tr>' +
               '<td><strong>' + escapeHtml(e.studentName) + '</strong>' +
@@ -1583,10 +1717,8 @@
               '</td>' +
               '<td><strong>' + formatMoney(e.total) + '</strong></td>' +
               '<td><div class="row-actions">' +
-                '<button class="btn btn-sm btn-primary" data-action="reinscribir" data-id="' + e.id + '">Reinscribir</button>' +
                 '<button class="btn btn-sm" data-action="recibo" data-id="' + e.id + '">Recibo</button>' +
-                '<button class="btn btn-sm" data-action="editar" data-id="' + e.id + '">Editar</button>' +
-                '<button class="btn btn-sm btn-danger" data-action="eliminar" data-id="' + e.id + '">✕</button>' +
+                writeBtns +
               '</div></td>' +
             '</tr>'
           );
@@ -1663,18 +1795,24 @@
       // TAB 3: Precios y Cursos
       function renderCoursesTable() {
         const tbody = document.getElementById('courses-tbody');
+        const writable = canWrite();
         tbody.innerHTML = state.courses.map((c, idx) =>
           '<tr>' +
             '<td>' + (idx + 1) + '</td>' +
-            '<td><input type="text" data-course-field="name" data-id="' + c.id + '" value="' + escapeHtml(c.name) + '"></td>' +
-            '<td><input type="number" min="0" step="1" data-course-field="price" data-id="' + c.id + '" value="' + Number(c.price || 0) + '"></td>' +
-            '<td><div class="row-actions">' +
-              '<button class="btn btn-sm" data-move="up" data-idx="' + idx + '" ' + (idx === 0 ? 'disabled' : '') + '>↑</button>' +
-              '<button class="btn btn-sm" data-move="down" data-idx="' + idx + '" ' + (idx === state.courses.length - 1 ? 'disabled' : '') + '>↓</button>' +
-              '<button class="btn btn-sm btn-danger" data-del-course="' + c.id + '">✕</button>' +
-            '</div></td>' +
+            '<td><input type="text" data-course-field="name" data-id="' + c.id + '" value="' + escapeHtml(c.name) + '" ' + (!writable ? 'disabled' : '') + '></td>' +
+            '<td><input type="number" min="0" step="1" data-course-field="price" data-id="' + c.id + '" value="' + Number(c.price || 0) + '" ' + (!writable ? 'disabled' : '') + '></td>' +
+            '<td>' + (writable
+              ? '<div class="row-actions">' +
+                  '<button class="btn btn-sm" data-move="up" data-idx="' + idx + '" ' + (idx === 0 ? 'disabled' : '') + '>↑</button>' +
+                  '<button class="btn btn-sm" data-move="down" data-idx="' + idx + '" ' + (idx === state.courses.length - 1 ? 'disabled' : '') + '>↓</button>' +
+                  '<button class="btn btn-sm btn-danger" data-del-course="' + c.id + '">✕</button>' +
+                '</div>'
+              : '<span class="muted">Solo lectura</span>') +
+            '</td>' +
           '</tr>'
         ).join('');
+
+        if (!writable) return;
 
         tbody.querySelectorAll('input[data-course-field]').forEach(inp => {
           inp.addEventListener('change', () => {
@@ -1781,62 +1919,73 @@
         showToast('Configuración guardada');
       });
 
-      // TAB 4: Users Control (Max 3)
+      // TAB 4: Users Control (Max 3, Superuser Técnico only)
       function renderUsersTable() {
         const tbody = document.getElementById('users-tbody');
         document.getElementById('users-count-label').textContent = state.users.length + ' / ' + MAX_USERS + ' usuarios';
         document.getElementById('btn-add-user').disabled = state.users.length >= MAX_USERS;
 
-        if (!state.users.length) {
-          tbody.innerHTML = '<tr><td colspan="3" class="muted" style="text-align:center; padding:14px;">No hay usuarios creados. Actualmente el sistema está en modo libre.</td></tr>';
-          return;
-        }
+        const roleLabel = {
+          superusuario: 'Superusuario (IT)',
+          secretaria: 'Inscripción y precios',
+          lectura: 'Solo lectura'
+        };
 
         tbody.innerHTML = state.users.map(u => {
           const isMe = u.id === currentUserId;
           const badge = u.authorized
             ? '<span class="badge">Autorizado</span>'
             : '<span class="badge badge-danger">Denegado</span>';
-          const toggleLabel = u.authorized ? 'Denegar acceso' : 'Autorizar acceso';
+          const toggleLabel = u.authorized ? 'Denegar' : 'Autorizar';
           return (
             '<tr>' +
-              '<td><strong>' + escapeHtml(u.name) + '</strong>' + (isMe ? ' <span class="muted">(Sesión actual)</span>' : '') + '</td>' +
+              '<td><strong>' + escapeHtml(u.name) + '</strong>' + (isMe ? ' <span class="muted">(Actual)</span>' : '') + '</td>' +
+              '<td><input type="text" data-user-pin="' + u.id + '" value="' + escapeHtml(u.pin) + '" style="width:90px;"></td>' +
+              '<td>' + escapeHtml(roleLabel[u.role] || u.role) + '</td>' +
               '<td>' + badge + '</td>' +
               '<td><div class="row-actions">' +
-                '<button class="btn btn-sm" data-user-toggle="' + u.id + '">' + toggleLabel + '</button>' +
-                '<button class="btn btn-sm btn-danger" data-user-del="' + u.id + '">✕</button>' +
+                '<button class="btn btn-sm" data-user-toggle="' + u.id + '" ' + (isMe ? 'disabled' : '') + '>' + toggleLabel + '</button>' +
+                '<button class="btn btn-sm btn-danger" data-user-del="' + u.id + '" ' + (isMe ? 'disabled' : '') + '>✕</button>' +
               '</div></td>' +
             '</tr>'
           );
         }).join('');
 
+        tbody.querySelectorAll('input[data-user-pin]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            if (!requireSuperUser()) return;
+            const u = state.users.find(x => x.id === inp.dataset.userPin);
+            if (!u) return;
+            const newPin = inp.value.trim();
+            if (!newPin) { inp.value = u.pin; return; }
+            u.pin = newPin;
+            saveState();
+            showToast('PIN actualizado para ' + u.name);
+          });
+        });
+
         tbody.querySelectorAll('button[data-user-toggle]').forEach(btn => {
           btn.addEventListener('click', () => {
-            if (!requireWriteAccess()) return;
+            if (!requireSuperUser()) return;
             const u = state.users.find(x => x.id === btn.dataset.userToggle);
-            if (!u) return;
+            if (!u || u.id === currentUserId) return;
             u.authorized = !u.authorized;
             saveState();
             renderUsersTable();
-            renderSessionUI();
             showToast(u.name + ': ' + (u.authorized ? 'Acceso autorizado' : 'Acceso denegado'));
           });
         });
 
         tbody.querySelectorAll('button[data-user-del]').forEach(btn => {
           btn.addEventListener('click', () => {
-            if (!requireWriteAccess()) return;
+            if (!requireSuperUser()) return;
             const id = btn.dataset.userDel;
+            if (id === currentUserId) return;
             const u = state.users.find(x => x.id === id);
             openConfirm('Eliminar usuario', '¿Eliminar al usuario "' + (u ? u.name : '') + '"?', () => {
               state.users = state.users.filter(x => x.id !== id);
-              if (currentUserId === id) {
-                currentUserId = '';
-                saveSessionUserId('');
-              }
               saveState();
               renderUsersTable();
-              renderSessionUI();
               showToast('Usuario eliminado');
             });
           });
@@ -1844,35 +1993,30 @@
       }
 
       document.getElementById('btn-add-user').addEventListener('click', () => {
-        if (state.users.length > 0 && !requireWriteAccess()) return;
+        if (!requireSuperUser()) return;
         if (state.users.length >= MAX_USERS) {
           showToast('Máximo permitido: ' + MAX_USERS + ' usuarios');
           return;
         }
-        const name = document.getElementById('new-user-name').value.trim();
+        const name = document.getElementById('new-user-name').value.trim().toLowerCase();
         const pin = document.getElementById('new-user-pin').value.trim();
+        const role = document.getElementById('new-user-role').value;
         const authorized = document.getElementById('new-user-auth').value === 'true';
 
         if (!name || !pin) {
-          showToast('Escribe el nombre y la clave del usuario');
+          showToast('Escribe el nombre en minúscula y el PIN');
           return;
         }
-        if (state.users.some(u => u.name.toLowerCase() === name.toLowerCase())) {
+        if (state.users.some(u => normalizeText(u.name) === normalizeText(name))) {
           showToast('Ya existe un usuario con ese nombre');
           return;
         }
 
-        const newUser = { id: uid('u'), name, pin, authorized };
-        state.users.push(newUser);
-        if (state.users.length === 1 && authorized) {
-          currentUserId = newUser.id;
-          saveSessionUserId(newUser.id);
-        }
+        state.users.push({ id: uid('u'), name, pin, role, authorized });
         document.getElementById('new-user-name').value = '';
         document.getElementById('new-user-pin').value = '';
         saveState();
         renderUsersTable();
-        renderSessionUI();
         showToast('Usuario "' + name + '" creado');
       });
 
@@ -1989,8 +2133,9 @@
         document.getElementById('confirm-modal').classList.remove('open');
       });
 
-      // TAB 4: Export / Import / GitHub Sync
+      // TAB 4: Export / Import / GitHub Sync (Solo técnico)
       document.getElementById('btn-export-json').addEventListener('click', () => {
+        if (!requireSuperUser()) return;
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -2004,11 +2149,12 @@
       });
 
       document.getElementById('btn-copy-json').addEventListener('click', () => {
+        if (!requireSuperUser()) return;
         copyText(JSON.stringify(state, null, 2), 'JSON copiado al portapapeles');
       });
 
       document.getElementById('input-import-json').addEventListener('change', (ev) => {
-        if (!requireWriteAccess()) { ev.target.value = ''; return; }
+        if (!requireSuperUser()) { ev.target.value = ''; return; }
         const file = ev.target.files[0];
         if (!file) return;
         const reader = new FileReader();
@@ -2019,7 +2165,9 @@
               showToast('Archivo JSON inválido');
               return;
             }
-            if (!Array.isArray(parsed.users)) parsed.users = state.users || [];
+            if (!Array.isArray(parsed.users) || !parsed.users.length) {
+              parsed.users = state.users;
+            }
             state = parsed;
             saveState();
             renderAll();
@@ -2051,7 +2199,7 @@
       }
 
       document.getElementById('btn-gh-push').addEventListener('click', async () => {
-        if (!requireWriteAccess()) return;
+        if (!requireSuperUser()) return;
         const cfg = getGhInputs();
         const statusEl = document.getElementById('gh-status');
         if (!cfg.repo || !cfg.token) {
@@ -2103,6 +2251,7 @@
       });
 
       document.getElementById('btn-gh-pull').addEventListener('click', async () => {
+        if (!requireSuperUser()) return;
         const cfg = getGhInputs();
         const statusEl = document.getElementById('gh-status');
         if (!cfg.repo) {
@@ -2124,7 +2273,9 @@
           if (!parsed.courses || !parsed.enrollments || !parsed.settings) {
             throw new Error('Formato de datos inválido');
           }
-          if (!Array.isArray(parsed.users)) parsed.users = [];
+          if (!Array.isArray(parsed.users) || !parsed.users.length) {
+            parsed.users = state.users;
+          }
           state = parsed;
           saveState();
           renderAll();
@@ -2136,8 +2287,8 @@
       });
 
       function renderAll() {
+        applyRolePermissionsUI();
         renderHeaderStats();
-        renderSessionUI();
         renderStudentDatalist();
         renderScheduleSelector();
         renderModalitySelector();
