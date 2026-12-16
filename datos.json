@@ -50,6 +50,43 @@
   ],
   "enrollments": [
     {
+      "id": "e_mxqhx9wf_m1jb",
+      "code": "GZ-DJK9",
+      "receiptNo": "0007",
+      "studentName": "Thamar Coimbra Mendez",
+      "ci": "4587624 SC",
+      "phone": "70949194",
+      "schedules": [
+        "Día"
+      ],
+      "schedule": "Día",
+      "modalities": [
+        "Normal"
+      ],
+      "payments": [
+        "Efectivo"
+      ],
+      "matriculaStatus": "no",
+      "matriculaAmount": 0,
+      "matriculaPaidDate": "",
+      "courseIds": [
+        "c1"
+      ],
+      "courseSnapshots": [
+        {
+          "id": "c1",
+          "name": "A1.1",
+          "price": 1250
+        }
+      ],
+      "date": "2026-12-16",
+      "endDate": "2027-01-31",
+      "status": "Por iniciar",
+      "discount": 0,
+      "total": 1250,
+      "note": ""
+    },
+    {
       "id": "e_mxqhn7mv_xpz4",
       "code": "GZ-XVSM",
       "receiptNo": "0006",
