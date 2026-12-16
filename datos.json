@@ -340,7 +340,9 @@
       "status": "En curso",
       "enrollmentIds": [
         "e_mxqhx9wf_m1jb"
-      ]
+      ],
+      "code": "GRP-UFKP",
+      "history": []
     },
     {
       "id": "g_mxqhniz3_l261",
@@ -349,7 +351,9 @@
       "status": "En curso",
       "enrollmentIds": [
         "e_mxqhn7mv_xpz4"
-      ]
+      ],
+      "code": "GRP-YZYA",
+      "history": []
     },
     {
       "id": "g_mxqg95oj_41ca",
@@ -362,7 +366,10 @@
         "e_mxqgaiu0_7fih",
         "e_mxqgxjbk_60us",
         "e_mxqhjikv_jt9o"
-      ]
+      ],
+      "code": "GRP-9S3C",
+      "history": []
     }
-  ]
+  ],
+  "studentPayments": []
 }
