@@ -3,7 +3,8 @@
     "currency": "Bs.",
     "monthsPerLevel": 1,
     "receiptTitle": "RECIBO DE INSCRIPCIÓN",
-    "orgName": "Cursos de Idioma Alemán"
+    "orgName": "Cursos de Idioma Alemán",
+    "matriculaFee": 600
   },
   "courses": [
     {
