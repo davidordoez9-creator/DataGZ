@@ -49,6 +49,43 @@
   ],
   "enrollments": [
     {
+      "id": "e_mxqgxjbk_60us",
+      "code": "GZ-RDYL",
+      "receiptNo": "0004",
+      "studentName": "Cristina Alarcon",
+      "ci": "123456",
+      "phone": "63433703",
+      "schedules": [
+        "Día"
+      ],
+      "schedule": "Día",
+      "modalities": [
+        "Normal"
+      ],
+      "payments": [
+        "Efectivo"
+      ],
+      "matriculaStatus": "si",
+      "matriculaAmount": 600,
+      "matriculaPaidDate": "2026-12-23",
+      "courseIds": [
+        "c1"
+      ],
+      "courseSnapshots": [
+        {
+          "id": "c1",
+          "name": "1.1",
+          "price": 1250
+        }
+      ],
+      "date": "2026-12-23",
+      "endDate": "",
+      "status": "Por iniciar",
+      "discount": 0,
+      "total": 1850,
+      "note": "Libro"
+    },
+    {
       "id": "e_mxqgaiu0_7fih",
       "code": "GZ-ZFDG",
       "receiptNo": "0003",
