@@ -49,6 +49,40 @@
   ],
   "enrollments": [
     {
+      "id": "e_mxqg8ieb_az13",
+      "code": "GZ-X72J",
+      "receiptNo": "0002",
+      "studentName": "Alejandro Esquivel",
+      "ci": "74698749",
+      "phone": "33106266",
+      "schedules": [
+        "Día"
+      ],
+      "schedule": "Día",
+      "modalities": [
+        "Normal"
+      ],
+      "payments": [
+        "Efectivo"
+      ],
+      "courseIds": [
+        "c1"
+      ],
+      "courseSnapshots": [
+        {
+          "id": "c1",
+          "name": "1.1",
+          "price": 1250
+        }
+      ],
+      "date": "2026-12-23",
+      "endDate": "",
+      "status": "Por iniciar",
+      "discount": 0,
+      "total": 1250,
+      "note": ""
+    },
+    {
       "id": "e_mxqg7guz_4arr",
       "code": "GZ-E2EV",
       "receiptNo": "0001",
