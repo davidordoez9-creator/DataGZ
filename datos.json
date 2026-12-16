@@ -86,7 +86,7 @@
     {
       "id": "u_tec",
       "name": "técnico",
-      "pin": "0506",
+      "pin": "150399",
       "role": "superusuario",
       "authorized": true
     },
