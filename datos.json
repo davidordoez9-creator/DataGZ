@@ -100,8 +100,7 @@
         "Normal"
       ],
       "payments": [
-        "Efectivo",
-        "QR"
+        "Efectivo"
       ],
       "courseIds": [
         "c1"
@@ -115,10 +114,13 @@
       ],
       "date": "2026-12-23",
       "endDate": "",
-      "status": "En curso",
+      "status": "Por iniciar",
       "discount": 0,
       "total": 1250,
-      "note": ""
+      "note": "",
+      "matriculaStatus": "no",
+      "matriculaAmount": 0,
+      "matriculaPaidDate": ""
     },
     {
       "id": "e_mxqg8ieb_az13",
