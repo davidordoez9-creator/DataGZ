@@ -1,0 +1,94 @@
+{
+  "settings": {
+    "currency": "Bs.",
+    "monthsPerLevel": 1.5,
+    "receiptTitle": "RECIBO DE INSCRIPCIÓN",
+    "orgName": "Cursos de Idioma Alemán"
+  },
+  "courses": [
+    {
+      "id": "c1",
+      "name": "1.1",
+      "price": 1250
+    },
+    {
+      "id": "c2",
+      "name": "1.2",
+      "price": 1250
+    },
+    {
+      "id": "c3",
+      "name": "1.3",
+      "price": 1250
+    },
+    {
+      "id": "c4",
+      "name": "1.4",
+      "price": 1250
+    },
+    {
+      "id": "c5",
+      "name": "2.1",
+      "price": 1250
+    },
+    {
+      "id": "c6",
+      "name": "2.2",
+      "price": 1250
+    },
+    {
+      "id": "c_mxq7rrx2_7jcy",
+      "name": "2.3",
+      "price": 1250
+    },
+    {
+      "id": "c_mxq7s3f6_c0t2",
+      "name": "2.4",
+      "price": 1250
+    }
+  ],
+  "enrollments": [
+    {
+      "id": "e_mxq5og1z_1w9i",
+      "receiptNo": "0002",
+      "studentName": "David Ordoñez Salas",
+      "courseIds": [
+        "c2"
+      ],
+      "courseSnapshots": [
+        {
+          "id": "c2",
+          "name": "1.2",
+          "price": 1250
+        }
+      ],
+      "date": "2026-12-16",
+      "discount": 0,
+      "total": 1250,
+      "note": "Mañana"
+    }
+  ],
+  "users": [
+    {
+      "id": "u_sec",
+      "name": "secretaria",
+      "pin": "1994",
+      "role": "secretaria",
+      "authorized": true
+    },
+    {
+      "id": "u_tec",
+      "name": "técnico",
+      "pin": "0506",
+      "role": "superusuario",
+      "authorized": true
+    },
+    {
+      "id": "u_dir",
+      "name": "dirección",
+      "pin": "6667",
+      "role": "lectura",
+      "authorized": true
+    }
+  ]
+}
