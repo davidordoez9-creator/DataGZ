@@ -381,5 +381,13 @@
       ]
     }
   ],
-  "studentPayments": []
+  "studentPayments": [],
+  "exchangeRates": {
+    "2026-12-16": {
+      "buy": 6.96,
+      "sell": 6.92,
+      "date": "2026-12-16",
+      "updatedBy": "secretaria"
+    }
+  }
 }
