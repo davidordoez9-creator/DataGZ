@@ -5,20 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inscripciones · Cursos de Alemán</title>
   <style>
+    /* Paleta inspirada en Goethe-Institut: Verde (#A0C814 / #8CD024), Negro carbón (#141414), Blanco (#FFFFFF) */
     :root {
-      --bg: #f6f7f9;
+      --bg: #f4f5f6;
       --surface: #ffffff;
-      --border: #e2e5ea;
-      --text: #181c23;
-      --muted: #647084;
-      --primary: #1f4e79;
-      --primary-hover: #173b5c;
-      --primary-soft: #eef4fa;
-      --accent: #0f766e;
-      --accent-soft: #ecfdf5;
+      --border: #dfe3e6;
+      --text: #141414;
+      --muted: #5c646d;
+      --goethe: #a0c814;
+      --goethe-dark: #6b8708;
+      --goethe-soft: #f2f8dc;
+      --goethe-border: #c5df66;
+      --dark: #141414;
+      --dark-hover: #2c2c2c;
       --danger: #b91c1c;
       --danger-soft: #fef2f2;
-      --radius: 8px;
+      --radius: 10px;
     }
 
     * { box-sizing: border-box; }
@@ -33,9 +35,9 @@
     }
 
     .app {
-      max-width: 820px;
+      max-width: 880px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 18px 16px 40px;
     }
 
     header {
@@ -43,14 +45,17 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--goethe);
+      border-radius: var(--radius);
     }
 
     .app-title {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       margin: 0;
       letter-spacing: -0.01em;
@@ -72,19 +77,20 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 7px 12px;
-      border-radius: var(--radius);
+      padding: 8px 13px;
+      border-radius: 8px;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      transition: all 0.15s ease;
     }
 
-    .tab-btn:hover { background: #f0f2f5; }
+    .tab-btn:hover { background: #f0f2f3; }
     .tab-btn.active {
-      background: var(--primary);
+      background: var(--dark);
       color: #fff;
-      border-color: var(--primary);
+      border-color: var(--dark);
+      box-shadow: inset 0 -3px 0 var(--goethe);
     }
 
     .panel { display: none; }
@@ -94,19 +100,33 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 18px;
       margin-bottom: 14px;
     }
 
     .card-title {
       font-size: 15px;
-      font-weight: 600;
-      margin: 0 0 12px 0;
+      font-weight: 700;
+      margin: 0 0 14px 0;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
+
+    .step-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--goethe-dark);
+      margin: 16px 0 8px 0;
+    }
+    .step-label:first-of-type { margin-top: 0; }
 
     .grid-2 {
       display: grid;
@@ -114,8 +134,14 @@
       gap: 12px;
     }
 
-    @media (max-width: 600px) {
-      .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
 
     label {
@@ -123,7 +149,7 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     input[type="text"],
@@ -133,18 +159,20 @@
     select,
     textarea {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 14px;
       font-family: inherit;
       color: var(--text);
       background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     input:focus, select:focus, textarea:focus {
-      outline: 2px solid var(--primary-soft);
-      border-color: var(--primary);
+      outline: none;
+      border-color: var(--goethe-dark);
+      box-shadow: 0 0 0 3px var(--goethe-soft);
     }
 
     .btn {
@@ -152,29 +180,30 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 14px;
-      border-radius: 6px;
+      padding: 9px 15px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .btn:hover { background: #f0f2f5; }
+    .btn:hover { background: #f0f2f3; }
     .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: var(--goethe);
+      color: var(--dark);
+      border-color: var(--goethe);
     }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-accent {
-      background: var(--accent);
+    .btn-primary:hover { background: #92b810; border-color: #92b810; }
+    .btn-dark {
+      background: var(--dark);
       color: #fff;
-      border-color: var(--accent);
+      border-color: var(--dark);
     }
-    .btn-accent:hover { opacity: 0.92; }
+    .btn-dark:hover { background: var(--dark-hover); }
     .btn-danger {
       color: var(--danger);
       border-color: #fecaca;
@@ -183,11 +212,37 @@
     .btn-danger:hover { background: #fee2e2; }
     .btn-sm { padding: 5px 10px; font-size: 12px; }
 
+    /* Selector pills (Horario y Modalidad) */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.12s ease;
+    }
+    .pill-btn:hover { border-color: #aeb6be; background: #f9fafb; }
+    .pill-btn.selected {
+      background: var(--goethe-soft);
+      border-color: var(--goethe-dark);
+      color: var(--dark);
+      box-shadow: inset 0 0 0 1px var(--goethe-dark);
+    }
+
     .course-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 8px;
-      margin-top: 6px;
     }
 
     .course-chip {
@@ -195,34 +250,33 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
       background: #fff;
       user-select: none;
-      transition: all 0.12s;
+      transition: all 0.12s ease;
     }
 
-    .course-chip:hover { border-color: #b7c2d0; }
+    .course-chip:hover { border-color: #aeb6be; }
     .course-chip.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
+      border-color: var(--goethe-dark);
+      background: var(--goethe-soft);
+      box-shadow: inset 0 0 0 1px var(--goethe-dark);
     }
 
-    .course-chip input { display: none; }
-    .course-name { font-weight: 600; font-size: 13px; }
+    .course-name { font-weight: 700; font-size: 13px; }
     .course-price { font-size: 12px; color: var(--muted); }
-    .course-chip.selected .course-price { color: var(--primary); font-weight: 600; }
+    .course-chip.selected .course-price { color: var(--goethe-dark); font-weight: 700; }
 
     .suggestion-box {
-      background: var(--accent-soft);
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      padding: 10px 12px;
-      border-radius: 6px;
-      margin: 12px 0;
+      background: var(--goethe-soft);
+      border: 1px solid var(--goethe-border);
+      color: var(--dark);
+      padding: 11px 14px;
+      border-radius: 8px;
+      margin: 12px 0 4px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -232,11 +286,12 @@
     }
 
     .summary-box {
-      background: #f9fafb;
+      background: #fafafa;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 12px;
-      margin-top: 12px;
+      border-left: 4px solid var(--goethe);
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 14px;
     }
 
     .summary-row {
@@ -244,6 +299,14 @@
       justify-content: space-between;
       padding: 3px 0;
       font-size: 13px;
+    }
+
+    .summary-meta {
+      font-size: 12px;
+      color: var(--muted);
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
     }
 
     .summary-total {
@@ -264,7 +327,7 @@
 
     th, td {
       text-align: left;
-      padding: 8px 6px;
+      padding: 9px 6px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
@@ -278,13 +341,21 @@
 
     .badge {
       display: inline-block;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: var(--primary-soft);
-      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--goethe-soft);
+      border: 1px solid var(--goethe-border);
+      color: var(--dark);
       font-size: 12px;
       font-weight: 600;
-      margin: 1px 2px 1px 0;
+      margin: 1px 3px 1px 0;
+    }
+
+    .badge-dark {
+      background: #f0f2f3;
+      border-color: var(--border);
+      color: var(--text);
+      font-weight: 500;
     }
 
     .row-actions {
@@ -308,14 +379,16 @@
       position: fixed;
       bottom: 18px;
       right: 18px;
-      background: #181c23;
+      background: var(--dark);
       color: #fff;
+      border-left: 4px solid var(--goethe);
       padding: 10px 14px;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 13px;
       z-index: 1000;
       display: none;
-      max-width: 320px;
+      max-width: 340px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
     }
     .toast.show { display: block; }
 
@@ -323,7 +396,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.5);
       display: none;
       align-items: center;
       justify-content: center;
@@ -334,16 +407,17 @@
     .modal {
       background: #fff;
       border-radius: var(--radius);
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
       padding: 18px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
     }
 
     .receipt-box {
       border: 1px dashed #9ca3af;
+      border-top: 4px solid var(--goethe);
       padding: 16px;
       border-radius: 6px;
       background: #fff;
@@ -404,7 +478,7 @@
       <nav class="tabs">
         <button class="tab-btn active" data-tab="inscribir">Inscribir</button>
         <button class="tab-btn" data-tab="estudiantes">Estudiantes</button>
-        <button class="tab-btn" data-tab="cursos">Cursos y Precios</button>
+        <button class="tab-btn" data-tab="cursos">Precios y Cursos</button>
         <button class="tab-btn" data-tab="datos">Datos y GitHub</button>
       </nav>
     </header>
@@ -414,27 +488,51 @@
       <div class="card">
         <h2 class="card-title">
           <span id="form-mode-title">Nueva inscripción</span>
-          <button class="btn btn-sm" id="btn-reset-form" type="button">Limpiar</button>
+          <button class="btn btn-sm" id="btn-reset-form" type="button">Limpiar formulario</button>
         </h2>
 
-        <div class="grid-2">
+        <div class="step-label">1. Datos del estudiante</div>
+        <div class="grid-3">
           <div>
-            <label for="student-name">Nombre del estudiante</label>
+            <label for="student-name">Nombre completo</label>
             <input type="text" id="student-name" list="students-datalist" placeholder="Ej: Andrés Torrico" autocomplete="off">
             <datalist id="students-datalist"></datalist>
           </div>
           <div>
-            <label for="enroll-date">Fecha de inscripción</label>
+            <label for="student-ci">Número de carnet (CI)</label>
+            <input type="text" id="student-ci" placeholder="Ej: 7845123 SC" autocomplete="off">
+          </div>
+          <div>
+            <label for="enroll-date">Fecha de inicio</label>
             <input type="date" id="enroll-date">
           </div>
         </div>
 
         <div id="suggestion-container"></div>
 
-        <div class="mt-12">
-          <label>Selecciona uno o varios cursos (selección múltiple)</label>
-          <div id="course-selector" class="course-grid"></div>
+        <div class="step-label">2. Horario y modalidad</div>
+        <div class="grid-2">
+          <div>
+            <label>Horario</label>
+            <div class="pill-group" id="schedule-selector">
+              <button type="button" class="pill-btn selected" data-schedule="Día">Día</button>
+              <button type="button" class="pill-btn" data-schedule="Tarde">Tarde</button>
+              <button type="button" class="pill-btn" data-schedule="Noche">Noche</button>
+            </div>
+          </div>
+          <div>
+            <label>Modalidad (selección múltiple)</label>
+            <div class="pill-group" id="modality-selector">
+              <button type="button" class="pill-btn selected" data-modality="Normal">Normal</button>
+              <button type="button" class="pill-btn" data-modality="Semiintensivo">Semiintensivo</button>
+              <button type="button" class="pill-btn" data-modality="Intensivo">Intensivo</button>
+              <button type="button" class="pill-btn" data-modality="Virtual">Virtual</button>
+            </div>
+          </div>
         </div>
+
+        <div class="step-label">3. Nivel / Curso (selección múltiple)</div>
+        <div id="course-selector" class="course-grid"></div>
 
         <div class="grid-2 mt-12">
           <div>
@@ -442,8 +540,8 @@
             <input type="number" id="enroll-discount" min="0" step="1" value="0">
           </div>
           <div>
-            <label for="enroll-note">Nota / Horario (opcional)</label>
-            <input type="text" id="enroll-note" placeholder="Ej: Turno noche, pago QR">
+            <label for="enroll-note">Observación (opcional)</label>
+            <input type="text" id="enroll-note" placeholder="Ej: Pago QR, libro incluido">
           </div>
         </div>
 
@@ -453,7 +551,7 @@
 
         <div class="flex-between mt-12">
           <button class="btn btn-primary" id="btn-save-enroll" type="button">Guardar inscripción</button>
-          <button class="btn" id="btn-save-and-receipt" type="button">Guardar y ver recibo</button>
+          <button class="btn btn-dark" id="btn-save-and-receipt" type="button">Guardar y generar recibo</button>
         </div>
       </div>
     </section>
@@ -463,15 +561,16 @@
       <div class="card">
         <div class="card-title">
           <span>Historial de inscripciones</span>
-          <input type="text" id="search-students" placeholder="Buscar estudiante o curso..." style="max-width: 240px;">
+          <input type="text" id="search-students" placeholder="Buscar por nombre, carnet o curso..." style="max-width: 260px;">
         </div>
         <div style="overflow-x: auto;">
           <table>
             <thead>
               <tr>
-                <th>Estudiante</th>
+                <th>Estudiante / Carnet</th>
+                <th>Horario y Modalidad</th>
                 <th>Cursos</th>
-                <th>Fecha</th>
+                <th>Inicio</th>
                 <th>Total</th>
                 <th>Acciones</th>
               </tr>
@@ -482,11 +581,17 @@
       </div>
     </section>
 
-    <!-- TAB 3: CURSOS Y PRECIOS -->
+    <!-- TAB 3: PRECIOS Y CURSOS -->
     <section id="tab-cursos" class="panel">
       <div class="card">
-        <h2 class="card-title">Cursos de alemán y precios</h2>
-        <p class="muted" style="margin-top:0;">El orden de esta lista define la secuencia de niveles para las sugerencias automáticas de reinscripción.</p>
+        <div class="card-title">
+          <span>Menú de precios y niveles</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="number" id="bulk-price-input" min="0" step="1" placeholder="Precio único" style="width:120px;">
+            <button class="btn btn-sm" id="btn-apply-bulk-price" type="button">Aplicar a todos</button>
+          </div>
+        </div>
+        <p class="muted" style="margin-top:0;">Edita cualquier precio o nombre directamente en la tabla. Los cambios se guardan al instante.</p>
 
         <div style="overflow-x: auto;">
           <table>
@@ -504,13 +609,13 @@
 
         <div class="grid-2 mt-12" style="align-items: end;">
           <div>
-            <label for="new-course-name">Nuevo curso / nivel</label>
+            <label for="new-course-name">Agregar nuevo curso / nivel</label>
             <input type="text" id="new-course-name" placeholder="Ej: 2.3 o B1.1">
           </div>
           <div style="display:flex; gap:8px; align-items:end;">
             <div style="flex:1;">
               <label for="new-course-price">Precio (<span class="currency-label">Bs.</span>)</label>
-              <input type="number" id="new-course-price" min="0" step="1" placeholder="350">
+              <input type="number" id="new-course-price" min="0" step="1" placeholder="1250">
             </div>
             <button class="btn btn-primary" id="btn-add-course" type="button">Agregar</button>
           </div>
@@ -518,7 +623,7 @@
       </div>
 
       <div class="card">
-        <h2 class="card-title">Regla de sugerencia y recibo</h2>
+        <h2 class="card-title">Configuración general y recibo</h2>
         <div class="grid-2">
           <div>
             <label for="setting-months-per-level">Meses promedio por nivel (para sugerir avance)</label>
@@ -532,11 +637,11 @@
         </div>
         <div class="grid-2 mt-12">
           <div>
-            <label for="setting-receipt-title">Título por defecto del recibo / factura</label>
+            <label for="setting-receipt-title">Título por defecto del recibo</label>
             <input type="text" id="setting-receipt-title" placeholder="RECIBO DE INSCRIPCIÓN">
           </div>
           <div>
-            <label for="setting-org-name">Nombre de academia / emisor (opcional)</label>
+            <label for="setting-org-name">Nombre de academia / emisor</label>
             <input type="text" id="setting-org-name" placeholder="Cursos de Idioma Alemán">
           </div>
         </div>
@@ -549,8 +654,8 @@
     <!-- TAB 4: DATOS Y GITHUB -->
     <section id="tab-datos" class="panel">
       <div class="card">
-        <h2 class="card-title">Base de datos local (formato texto JSON)</h2>
-        <p class="muted" style="margin-top:0;">Tus datos se guardan automáticamente en este navegador. También puedes exportarlos o importarlos como archivo de texto JSON.</p>
+        <h2 class="card-title">Respaldo local (formato texto JSON)</h2>
+        <p class="muted" style="margin-top:0;">Tus inscripciones y precios se guardan automáticamente en este navegador. También puedes exportar o importar archivos JSON.</p>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button class="btn btn-primary" id="btn-export-json" type="button">Descargar respaldo (.json)</button>
           <label class="btn" style="margin:0; cursor:pointer;">
@@ -562,12 +667,12 @@
       </div>
 
       <div class="card">
-        <h2 class="card-title">Sincronizar datos en GitHub (opcional)</h2>
-        <p class="muted" style="margin-top:0;">Guarda y lee el archivo de texto JSON directamente en un repositorio de GitHub usando un Token personal (se guarda solo en tu navegador).</p>
+        <h2 class="card-title">Guardar y cargar desde GitHub</h2>
+        <p class="muted" style="margin-top:0;">Sincroniza tu base de datos en texto JSON directamente con tu repositorio en GitHub.</p>
         <div class="grid-2">
           <div>
             <label for="gh-repo">Repositorio (usuario/repositorio)</label>
-            <input type="text" id="gh-repo" placeholder="tu-usuario/inscripciones-aleman">
+            <input type="text" id="gh-repo" placeholder="tu-usuario/DataGZ">
           </div>
           <div>
             <label for="gh-path">Archivo de datos en el repo</label>
@@ -583,25 +688,15 @@
           </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
-          <button class="btn btn-accent" id="btn-gh-push" type="button">Guardar datos en GitHub</button>
+          <button class="btn btn-primary" id="btn-gh-push" type="button">Guardar datos en GitHub</button>
           <button class="btn" id="btn-gh-pull" type="button">Cargar datos desde GitHub</button>
         </div>
         <div id="gh-status" class="muted mt-8"></div>
       </div>
-
-      <div class="card">
-        <h2 class="card-title">Cómo alojar en GitHub y usar como app en Chrome</h2>
-        <ol class="steps-list">
-          <li>Crea un repositorio público o privado en <strong>github.com</strong> (ej. <code>inscripciones-aleman</code>).</li>
-          <li>Sube este archivo con el nombre <code>index.html</code> (Add file → Upload files → Commit changes).</li>
-          <li>Ve a <strong>Settings → Pages</strong> en tu repositorio, elige la rama <code>main</code> y carpeta <code>/ (root)</code>, y guarda. GitHub te dará un enlace web.</li>
-          <li>Abre ese enlace en <strong>Google Chrome</strong>, haz clic en el menú (⋮) → <strong>Guardar y compartir → Crear acceso directo</strong> (marca "Abrir como ventana") para usarlo como aplicación independiente.</li>
-        </ol>
-      </div>
     </section>
   </div>
 
-  <!-- MODAL RECIBO / FACTURA -->
+  <!-- MODAL RECIBO -->
   <div id="receipt-modal" class="modal-backdrop">
     <div class="modal">
       <div class="receipt-box" id="receipt-printable">
@@ -611,22 +706,32 @@
         </div>
         <div class="grid-2" style="margin-bottom:10px;">
           <div>
-            <label>N.º de comprobante</label>
+            <label>N.º de recibo</label>
             <input type="text" id="receipt-number">
           </div>
           <div>
-            <label>Fecha</label>
+            <label>Fecha de inicio</label>
             <input type="text" id="receipt-date">
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label>Estudiante</label>
+            <input type="text" id="receipt-student">
+          </div>
+          <div>
+            <label>Carnet (CI)</label>
+            <input type="text" id="receipt-ci" placeholder="—">
           </div>
         </div>
         <div class="grid-2" style="margin-bottom:12px;">
           <div>
-            <label>Nombre / Razón social</label>
-            <input type="text" id="receipt-student">
+            <label>Horario</label>
+            <input type="text" id="receipt-schedule">
           </div>
           <div>
-            <label>NIT / CI (opcional)</label>
-            <input type="text" id="receipt-tax-id" placeholder="—">
+            <label>Modalidad</label>
+            <input type="text" id="receipt-modality">
           </div>
         </div>
 
@@ -680,14 +785,6 @@
         return local.toISOString().slice(0, 10);
       }
 
-      function monthsAgoISO(months) {
-        const d = new Date();
-        d.setMonth(d.getMonth() - months);
-        const off = d.getTimezoneOffset();
-        const local = new Date(d.getTime() - off * 60000);
-        return local.toISOString().slice(0, 10);
-      }
-
       const defaultState = {
         settings: {
           currency: 'Bs.',
@@ -703,19 +800,7 @@
           { id: 'c5', name: '2.1', price: 1250 },
           { id: 'c6', name: '2.2', price: 1250 }
         ],
-        enrollments: [
-          {
-            id: 'e1',
-            receiptNo: '0001',
-            studentName: '',
-            courseIds: ['c1'],
-            courseSnapshots: [{ id: 'c1', name: '1.1', price: 350 }],
-            date: monthsAgoISO(3),
-            discount: 0,
-            total: 350,
-            note: 'Inscripción inicial'
-          }
-        ]
+        enrollments: []
       };
 
       function loadState() {
@@ -726,6 +811,8 @@
           if (!parsed.courses || !parsed.enrollments || !parsed.settings) {
             return JSON.parse(JSON.stringify(defaultState));
           }
+          // Limpiar registros antiguos sin nombre si existieran
+          parsed.enrollments = parsed.enrollments.filter(e => e && e.studentName && e.studentName.trim() !== '');
           return parsed;
         } catch (e) {
           return JSON.parse(JSON.stringify(defaultState));
@@ -758,6 +845,8 @@
 
       let state = loadState();
       let selectedCourseIds = [];
+      let selectedSchedule = 'Día';
+      let selectedModalities = ['Normal'];
       let editingEnrollmentId = null;
       let pendingConfirmAction = null;
 
@@ -807,7 +896,47 @@
         });
       });
 
-      // Progression Suggestion
+      // Schedule selector (single select: Día / Tarde / Noche)
+      function renderScheduleSelector() {
+        document.querySelectorAll('#schedule-selector .pill-btn').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.schedule === selectedSchedule);
+        });
+      }
+
+      document.querySelectorAll('#schedule-selector .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedSchedule = btn.dataset.schedule;
+          renderScheduleSelector();
+          renderEnrollSummary();
+        });
+      });
+
+      // Modality selector (multi select: Normal / Semiintensivo / Intensivo / Virtual)
+      function renderModalitySelector() {
+        document.querySelectorAll('#modality-selector .pill-btn').forEach(btn => {
+          btn.classList.toggle('selected', selectedModalities.includes(btn.dataset.modality));
+        });
+      }
+
+      document.querySelectorAll('#modality-selector .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mod = btn.dataset.modality;
+          if (selectedModalities.includes(mod)) {
+            if (selectedModalities.length > 1) {
+              selectedModalities = selectedModalities.filter(m => m !== mod);
+            } else {
+              showToast('Deja al menos una modalidad seleccionada');
+              return;
+            }
+          } else {
+            selectedModalities.push(mod);
+          }
+          renderModalitySelector();
+          renderEnrollSummary();
+        });
+      });
+
+      // Progression Suggestion & CI auto-fill
       function getMonthsBetween(dateStrA, dateStrB) {
         const a = new Date(dateStrA + 'T00:00:00');
         const b = new Date(dateStrB + 'T00:00:00');
@@ -829,7 +958,6 @@
         const lastSnapshots = last.courseSnapshots || [];
         if (!lastSnapshots.length) return null;
 
-        // Find highest course index in current courses list
         let highestIdx = -1;
         let highestName = lastSnapshots[lastSnapshots.length - 1].name;
         lastSnapshots.forEach(snap => {
@@ -849,6 +977,7 @@
         const suggestedCourse = state.courses[nextIdx];
 
         return {
+          lastRecord: last,
           lastCourseName: highestName,
           lastDate: last.date,
           monthsPassed: Math.round(monthsPassed * 10) / 10,
@@ -868,6 +997,12 @@
           return;
         }
 
+        // Auto-completar Carnet si está vacío
+        const ciInput = document.getElementById('student-ci');
+        if (!ciInput.value.trim() && sug.lastRecord.ci) {
+          ciInput.value = sug.lastRecord.ci;
+        }
+
         const timeText = sug.monthsPassed >= 1
           ? 'hace ' + sug.monthsPassed + (sug.monthsPassed === 1 ? ' mes' : ' meses')
           : 'recientemente (' + sug.lastDate + ')';
@@ -883,7 +1018,7 @@
         container.innerHTML =
           '<div class="suggestion-box">' +
             '<div><strong>Sugerencia de reinscripción:</strong> ' + escapeHtml(name.trim()) + ' cursó <strong>' + escapeHtml(sug.lastCourseName) + '</strong> (' + timeText + '). Le correspondería el nivel <strong>' + escapeHtml(sug.suggestedCourse.name) + '</strong> (' + formatMoney(sug.suggestedCourse.price) + ').</div>' +
-            '<button type="button" class="btn btn-accent btn-sm" id="btn-apply-suggestion">Reinscribir en ' + escapeHtml(sug.suggestedCourse.name) + '</button>' +
+            '<button type="button" class="btn btn-primary btn-sm" id="btn-apply-suggestion">Reinscribir en ' + escapeHtml(sug.suggestedCourse.name) + '</button>' +
           '</div>';
 
         document.getElementById('btn-apply-suggestion').addEventListener('click', () => {
@@ -905,7 +1040,7 @@
       function renderCourseSelector() {
         const container = document.getElementById('course-selector');
         if (!state.courses.length) {
-          container.innerHTML = '<div class="muted">No hay cursos configurados. Agrega uno en "Cursos y Precios".</div>';
+          container.innerHTML = '<div class="muted">No hay cursos configurados. Agrega uno en "Precios y Cursos".</div>';
           return;
         }
         container.innerHTML = state.courses.map(c => {
@@ -943,12 +1078,13 @@
         const discount = Math.max(0, Number(document.getElementById('enroll-discount').value) || 0);
         const total = Math.max(0, subtotal - discount);
 
-        let html = selected.map(c =>
+        let html = '<div class="summary-meta"><strong>Horario:</strong> ' + escapeHtml(selectedSchedule) + ' · <strong>Modalidad:</strong> ' + escapeHtml(selectedModalities.join(', ')) + '</div>';
+        html += selected.map(c =>
           '<div class="summary-row"><span>Curso ' + escapeHtml(c.name) + '</span><span>' + formatMoney(c.price) + '</span></div>'
         ).join('');
 
         if (discount > 0) {
-          html += '<div class="summary-row" style="color:var(--accent);"><span>Descuento</span><span>-' + formatMoney(discount) + '</span></div>';
+          html += '<div class="summary-row" style="color:var(--goethe-dark); font-weight:600;"><span>Descuento</span><span>-' + formatMoney(discount) + '</span></div>';
         }
         html += '<div class="summary-total"><span>Total a pagar</span><span>' + formatMoney(total) + '</span></div>';
         box.innerHTML = html;
@@ -958,10 +1094,15 @@
         editingEnrollmentId = null;
         document.getElementById('form-mode-title').textContent = 'Nueva inscripción';
         document.getElementById('student-name').value = '';
+        document.getElementById('student-ci').value = '';
         document.getElementById('enroll-date').value = todayISO();
         document.getElementById('enroll-discount').value = '0';
         document.getElementById('enroll-note').value = '';
+        selectedSchedule = 'Día';
+        selectedModalities = ['Normal'];
         selectedCourseIds = [];
+        renderScheduleSelector();
+        renderModalitySelector();
         renderCourseSelector();
         renderEnrollSummary();
         renderSuggestion();
@@ -969,6 +1110,7 @@
 
       function saveEnrollment(openReceiptAfter) {
         const name = document.getElementById('student-name').value.trim();
+        const ci = document.getElementById('student-ci').value.trim();
         const date = document.getElementById('enroll-date').value || todayISO();
         const discount = Math.max(0, Number(document.getElementById('enroll-discount').value) || 0);
         const note = document.getElementById('enroll-note').value.trim();
@@ -977,6 +1119,11 @@
         if (!name) {
           showToast('Escribe el nombre del estudiante');
           document.getElementById('student-name').focus();
+          return;
+        }
+        if (!ci) {
+          showToast('Escribe el número de carnet (CI)');
+          document.getElementById('student-ci').focus();
           return;
         }
         if (!selected.length) {
@@ -995,6 +1142,9 @@
             state.enrollments[idx] = {
               ...state.enrollments[idx],
               studentName: name,
+              ci,
+              schedule: selectedSchedule,
+              modalities: selectedModalities.slice(),
               courseIds: selected.map(c => c.id),
               courseSnapshots: snapshots,
               date,
@@ -1011,6 +1161,9 @@
             id: uid('e'),
             receiptNo: nextNo,
             studentName: name,
+            ci,
+            schedule: selectedSchedule,
+            modalities: selectedModalities.slice(),
             courseIds: selected.map(c => c.id),
             courseSnapshots: snapshots,
             date,
@@ -1048,12 +1201,19 @@
           .filter(e => {
             if (!q) return true;
             const coursesText = (e.courseSnapshots || []).map(c => c.name).join(' ').toLowerCase();
-            return e.studentName.toLowerCase().includes(q) || coursesText.includes(q);
+            const modText = (e.modalities || []).join(' ').toLowerCase();
+            return (
+              e.studentName.toLowerCase().includes(q) ||
+              (e.ci || '').toLowerCase().includes(q) ||
+              (e.schedule || '').toLowerCase().includes(q) ||
+              modText.includes(q) ||
+              coursesText.includes(q)
+            );
           })
           .sort((a, b) => (a.date < b.date ? 1 : -1));
 
         if (!rows.length) {
-          tbody.innerHTML = '<tr><td colspan="5" class="muted" style="text-align:center; padding:18px;">Sin inscripciones que mostrar.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" class="muted" style="text-align:center; padding:20px;">Aún no hay inscripciones registradas.</td></tr>';
           return;
         }
 
@@ -1061,14 +1221,20 @@
           const badges = (e.courseSnapshots || []).map(c =>
             '<span class="badge">' + escapeHtml(c.name) + '</span>'
           ).join('');
+          const sched = e.schedule || 'Día';
+          const mods = (e.modalities && e.modalities.length) ? e.modalities.join(', ') : 'Normal';
           return (
             '<tr>' +
-              '<td><strong>' + escapeHtml(e.studentName) + '</strong>' + (e.note ? '<div class="muted">' + escapeHtml(e.note) + '</div>' : '') + '</td>' +
+              '<td><strong>' + escapeHtml(e.studentName) + '</strong>' +
+                (e.ci ? '<div class="muted">CI: ' + escapeHtml(e.ci) + '</div>' : '') +
+                (e.note ? '<div class="muted">' + escapeHtml(e.note) + '</div>' : '') +
+              '</td>' +
+              '<td><span class="badge badge-dark">' + escapeHtml(sched) + '</span><div class="muted mt-8" style="margin-top:3px;">' + escapeHtml(mods) + '</div></td>' +
               '<td>' + badges + '</td>' +
               '<td>' + escapeHtml(e.date) + '</td>' +
               '<td><strong>' + formatMoney(e.total) + '</strong></td>' +
               '<td><div class="row-actions">' +
-                '<button class="btn btn-sm btn-accent" data-action="reinscribir" data-id="' + e.id + '">Reinscribir</button>' +
+                '<button class="btn btn-sm btn-primary" data-action="reinscribir" data-id="' + e.id + '">Reinscribir</button>' +
                 '<button class="btn btn-sm" data-action="recibo" data-id="' + e.id + '">Recibo</button>' +
                 '<button class="btn btn-sm" data-action="editar" data-id="' + e.id + '">Editar</button>' +
                 '<button class="btn btn-sm btn-danger" data-action="eliminar" data-id="' + e.id + '">✕</button>' +
@@ -1090,11 +1256,16 @@
               editingEnrollmentId = null;
               document.getElementById('form-mode-title').textContent = 'Reinscribir estudiante';
               document.getElementById('student-name').value = rec.studentName;
+              document.getElementById('student-ci').value = rec.ci || '';
               document.getElementById('enroll-date').value = todayISO();
               document.getElementById('enroll-discount').value = '0';
               document.getElementById('enroll-note').value = '';
+              selectedSchedule = rec.schedule || 'Día';
+              selectedModalities = (rec.modalities && rec.modalities.length) ? rec.modalities.slice() : ['Normal'];
               const sug = computeSuggestion(rec.studentName, todayISO());
               selectedCourseIds = sug && sug.suggestedCourse && !sug.alreadyMax ? [sug.suggestedCourse.id] : [];
+              renderScheduleSelector();
+              renderModalitySelector();
               renderCourseSelector();
               renderEnrollSummary();
               renderSuggestion();
@@ -1103,10 +1274,15 @@
               editingEnrollmentId = rec.id;
               document.getElementById('form-mode-title').textContent = 'Editar inscripción';
               document.getElementById('student-name').value = rec.studentName;
+              document.getElementById('student-ci').value = rec.ci || '';
               document.getElementById('enroll-date').value = rec.date;
               document.getElementById('enroll-discount').value = String(rec.discount || 0);
               document.getElementById('enroll-note').value = rec.note || '';
+              selectedSchedule = rec.schedule || 'Día';
+              selectedModalities = (rec.modalities && rec.modalities.length) ? rec.modalities.slice() : ['Normal'];
               selectedCourseIds = (rec.courseIds || []).slice();
+              renderScheduleSelector();
+              renderModalitySelector();
               renderCourseSelector();
               renderEnrollSummary();
               renderSuggestion();
@@ -1126,7 +1302,7 @@
 
       document.getElementById('search-students').addEventListener('input', renderEnrollmentsTable);
 
-      // TAB 3: Courses & Settings
+      // TAB 3: Precios y Cursos
       function renderCoursesTable() {
         const tbody = document.getElementById('courses-tbody');
         tbody.innerHTML = state.courses.map((c, idx) =>
@@ -1154,7 +1330,7 @@
             saveState();
             renderCourseSelector();
             renderEnrollSummary();
-            showToast('Curso actualizado');
+            showToast('Precio/curso actualizado');
           });
         });
 
@@ -1188,6 +1364,20 @@
           });
         });
       }
+
+      document.getElementById('btn-apply-bulk-price').addEventListener('click', () => {
+        const val = Number(document.getElementById('bulk-price-input').value);
+        if (isNaN(val) || val < 0 || document.getElementById('bulk-price-input').value.trim() === '') {
+          showToast('Escribe un precio válido');
+          return;
+        }
+        state.courses.forEach(c => { c.price = val; });
+        saveState();
+        renderCoursesTable();
+        renderCourseSelector();
+        renderEnrollSummary();
+        showToast('Precio ' + formatMoney(val) + ' aplicado a todos los niveles');
+      });
 
       document.getElementById('btn-add-course').addEventListener('click', () => {
         const name = document.getElementById('new-course-name').value.trim();
@@ -1236,7 +1426,9 @@
         document.getElementById('receipt-number').value = rec.receiptNo || '0001';
         document.getElementById('receipt-date').value = rec.date;
         document.getElementById('receipt-student').value = rec.studentName;
-        document.getElementById('receipt-tax-id').value = '';
+        document.getElementById('receipt-ci').value = rec.ci || '';
+        document.getElementById('receipt-schedule').value = rec.schedule || 'Día';
+        document.getElementById('receipt-modality').value = (rec.modalities && rec.modalities.length) ? rec.modalities.join(', ') : 'Normal';
 
         const itemsTbody = document.getElementById('receipt-items');
         const snaps = rec.courseSnapshots || [];
@@ -1252,7 +1444,7 @@
         }
         totalsHtml += '<div class="summary-total"><span>TOTAL PAGADO</span><span>' + formatMoney(rec.total) + '</span></div>';
         document.getElementById('receipt-totals').innerHTML = totalsHtml;
-        document.getElementById('receipt-note-display').textContent = rec.note ? ('Nota: ' + rec.note) : '';
+        document.getElementById('receipt-note-display').textContent = rec.note ? ('Observación: ' + rec.note) : '';
 
         document.getElementById('receipt-modal').classList.add('open');
       }
@@ -1271,7 +1463,9 @@
         const no = document.getElementById('receipt-number').value;
         const date = document.getElementById('receipt-date').value;
         const student = document.getElementById('receipt-student').value;
-        const taxId = document.getElementById('receipt-tax-id').value;
+        const ci = document.getElementById('receipt-ci').value;
+        const sched = document.getElementById('receipt-schedule').value;
+        const mod = document.getElementById('receipt-modality').value;
         const rows = Array.from(document.querySelectorAll('#receipt-items tr')).map(tr => {
           const tds = tr.querySelectorAll('td');
           return '- ' + tds[0].textContent + ': ' + tds[1].textContent;
@@ -1280,8 +1474,9 @@
         const text = [
           title,
           org ? org : null,
-          'N.º: ' + no + ' | Fecha: ' + date,
-          'Estudiante: ' + student + (taxId ? ' | NIT/CI: ' + taxId : ''),
+          'N.º: ' + no + ' | Inicio: ' + date,
+          'Estudiante: ' + student + (ci ? ' | CI: ' + ci : ''),
+          'Horario: ' + sched + ' | Modalidad: ' + mod,
           rows,
           totalLine
         ].filter(Boolean).join('\n');
@@ -1474,6 +1669,8 @@
       function renderAll() {
         renderHeaderStats();
         renderStudentDatalist();
+        renderScheduleSelector();
+        renderModalitySelector();
         renderCourseSelector();
         renderEnrollSummary();
         renderEnrollmentsTable();
