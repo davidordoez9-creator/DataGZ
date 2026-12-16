@@ -1137,17 +1137,44 @@
         }
         renderHeaderStats();
         if (!skipAutoSync) {
+          setPendingSync(true);
           scheduleGitHubAutoPush();
         }
       }
 
+      const DEFAULT_GH_REPO = 'davidordoez9-creator/DataGZ';
+      const PENDING_SYNC_KEY = 'aleman_pending_sync_v1';
+
       function loadGhConfig() {
+        const def = { repo: DEFAULT_GH_REPO, path: 'datos.json', branch: 'main', token: '', autoSync: true };
         try {
           const raw = localStorage.getItem(GH_CONFIG_KEY);
-          const def = { repo: '', path: 'datos.json', branch: 'main', token: '', autoSync: true };
-          return raw ? { ...def, ...JSON.parse(raw) } : def;
+          if (!raw) return def;
+          const parsed = JSON.parse(raw);
+          return {
+            ...def,
+            ...parsed,
+            repo: parsed.repo || DEFAULT_GH_REPO,
+            path: parsed.path || 'datos.json',
+            branch: parsed.branch || 'main'
+          };
         } catch (e) {
-          return { repo: '', path: 'datos.json', branch: 'main', token: '', autoSync: true };
+          return def;
+        }
+      }
+
+      function setPendingSync(flag) {
+        try {
+          if (flag) localStorage.setItem(PENDING_SYNC_KEY, '1');
+          else localStorage.removeItem(PENDING_SYNC_KEY);
+        } catch (e) {}
+      }
+
+      function hasPendingSync() {
+        try {
+          return localStorage.getItem(PENDING_SYNC_KEY) === '1';
+        } catch (e) {
+          return false;
         }
       }
 
@@ -1322,10 +1349,7 @@
         document.getElementById('login-username').value = '';
         document.getElementById('login-pin').value = '';
         renderAll();
-        updateGhPill('GitHub: Listo', 'ok');
-        if (loadGhConfig().autoSync && loadGhConfig().repo) {
-          pullFromGitHub(true);
-        }
+        syncOnSessionStart();
         showToast('Bienvenido, ' + user.name);
       }
 
@@ -2328,6 +2352,7 @@
             const err = await putRes.json().catch(() => ({}));
             throw new Error(err.message || ('Error HTTP ' + putRes.status));
           }
+          setPendingSync(false);
           const nowTime = new Date().toTimeString().slice(0, 5);
           updateGhPill('GitHub: Guardado ' + nowTime, 'ok');
           statusEl.textContent = 'Datos guardados en GitHub (' + cfg.repo + '/' + cfg.path + ') a las ' + nowTime + '.';
@@ -2380,6 +2405,20 @@
           }
         }
       }
+
+      async function syncOnSessionStart() {
+        const cfg = loadGhConfig();
+        if (!cfg.repo) return;
+        if (hasPendingSync() && cfg.token && navigator.onLine) {
+          await pushToGitHub(true);
+        } else if (cfg.autoSync && navigator.onLine) {
+          await pullFromGitHub(true);
+        }
+      }
+
+      window.addEventListener('online', () => {
+        if (getCurrentUser()) syncOnSessionStart();
+      });
 
       function scheduleGitHubAutoPush() {
         const cfg = loadGhConfig();
