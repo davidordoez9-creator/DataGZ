@@ -49,6 +49,41 @@
   ],
   "enrollments": [
     {
+      "id": "e_mxqgaiu0_7fih",
+      "code": "GZ-ZFDG",
+      "receiptNo": "0003",
+      "studentName": "Alexander Colli",
+      "ci": "75389210",
+      "phone": "75389210",
+      "schedules": [
+        "Día"
+      ],
+      "schedule": "Día",
+      "modalities": [
+        "Normal"
+      ],
+      "payments": [
+        "Efectivo",
+        "QR"
+      ],
+      "courseIds": [
+        "c1"
+      ],
+      "courseSnapshots": [
+        {
+          "id": "c1",
+          "name": "1.1",
+          "price": 1250
+        }
+      ],
+      "date": "2026-12-23",
+      "endDate": "",
+      "status": "En curso",
+      "discount": 0,
+      "total": 1250,
+      "note": ""
+    },
+    {
       "id": "e_mxqg8ieb_az13",
       "code": "GZ-X72J",
       "receiptNo": "0002",
