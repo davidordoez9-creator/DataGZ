@@ -62,10 +62,17 @@
           "price": 1250
         }
       ],
-      "date": "2026-12-16",
+      "date": "2026-12-22",
       "discount": 0,
       "total": 1250,
-      "note": "Mañana"
+      "note": "Mañana",
+      "ci": "9697749",
+      "schedule": "Día",
+      "modalities": [
+        "Normal"
+      ],
+      "endDate": "",
+      "status": "Por iniciar"
     }
   ],
   "users": [
