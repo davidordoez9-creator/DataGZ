@@ -50,6 +50,43 @@
   ],
   "enrollments": [
     {
+      "id": "e_mxqhn7mv_xpz4",
+      "code": "GZ-XVSM",
+      "receiptNo": "0006",
+      "studentName": "pepito",
+      "ci": "29291981891",
+      "phone": "79022467",
+      "schedules": [
+        "Día"
+      ],
+      "schedule": "Día",
+      "modalities": [
+        "Normal"
+      ],
+      "payments": [
+        "Efectivo"
+      ],
+      "matriculaStatus": "no",
+      "matriculaAmount": 0,
+      "matriculaPaidDate": "",
+      "courseIds": [
+        "c3"
+      ],
+      "courseSnapshots": [
+        {
+          "id": "c3",
+          "name": "A1.3",
+          "price": 1250
+        }
+      ],
+      "date": "2026-12-16",
+      "endDate": "",
+      "status": "Por iniciar",
+      "discount": 0,
+      "total": 1250,
+      "note": ""
+    },
+    {
       "id": "e_mxqhjikv_jt9o",
       "code": "GZ-LHCK",
       "receiptNo": "0005",
