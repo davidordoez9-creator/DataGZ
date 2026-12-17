@@ -315,7 +315,7 @@
       "name": "secretaria",
       "pin": "1994",
       "role": "secretaria",
-      "authorized": true
+      "authorized": false
     },
     {
       "id": "u_dir",
