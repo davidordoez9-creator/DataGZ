@@ -4,7 +4,8 @@
     "monthsPerLevel": 1,
     "receiptTitle": "RECIBO DE INSCRIPCIÓN",
     "orgName": "Cursos de Idioma Alemán",
-    "matriculaFee": 600
+    "matriculaFee": 600,
+    "googleCalendarUrl": "https://calendar.google.com/calendar/embed?src=6qjrdaij9lgvck7si3k3iko8uk%40group.calendar.google.com&ctz=America%2FLa_Paz"
   },
   "courses": [
     {
@@ -389,5 +390,11 @@
       "date": "2026-12-16",
       "updatedBy": "secretaria"
     }
-  }
+  },
+  "sessions": [],
+  "rooms": [],
+  "teachers": [],
+  "certifications": [],
+  "studentProfiles": {},
+  "studentDocuments": {}
 }
