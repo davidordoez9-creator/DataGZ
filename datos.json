@@ -51,6 +51,44 @@
   ],
   "enrollments": [
     {
+      "id": "e_mxs8uspp_td1z",
+      "code": "GZ-B2QP",
+      "receiptNo": "0008",
+      "studentName": "Cecilia Castaño",
+      "ci": "74698749",
+      "phone": "33106266",
+      "schedules": [
+        "Día"
+      ],
+      "schedule": "Día",
+      "modalities": [
+        "Normal"
+      ],
+      "payments": [
+        "Efectivo"
+      ],
+      "matriculaStatus": "pagada",
+      "matriculaAmount": 0,
+      "matriculaPaidDate": "2026-12-16",
+      "courseIds": [
+        "c3"
+      ],
+      "courseSnapshots": [
+        {
+          "id": "c3",
+          "name": "A1.3",
+          "price": 1250
+        }
+      ],
+      "date": "2026-12-17",
+      "endDate": "",
+      "status": "En curso",
+      "discount": 0,
+      "total": 1250,
+      "paidAmount": 1250,
+      "note": ""
+    },
+    {
       "id": "e_mxqhx9wf_m1jb",
       "code": "GZ-DJK9",
       "receiptNo": "0007",
